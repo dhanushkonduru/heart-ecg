@@ -1,0 +1,412 @@
+{
+  "exp1": {
+    "seconds": 96.25810083299984,
+    "best_epoch": 12,
+    "fleet": {
+      "error": 2.178983211517334,
+      "nll": 2.178983211517334,
+      "macro_auroc": 0.9392865971883395,
+      "brier": 0.023381810635328293,
+      "n": 24000
+    },
+    "per_owner": {
+      "Site EU-1": {
+        "error": 1.9880536794662476,
+        "nll": 1.9880536794662476,
+        "macro_auroc": 0.9249753925178947,
+        "brier": 0.020898301154375076,
+        "n": 6000
+      },
+      "Site US-1": {
+        "error": 3.029588460922241,
+        "nll": 3.029588460922241,
+        "macro_auroc": 0.9152674144961782,
+        "brier": 0.032960444688797,
+        "n": 6000
+      },
+      "Site CN-1": {
+        "error": 1.5869791507720947,
+        "nll": 1.5869791507720947,
+        "macro_auroc": 0.9449785087502726,
+        "brier": 0.01674393005669117,
+        "n": 6000
+      },
+      "Site CN-2": {
+        "error": 2.1113109588623047,
+        "nll": 2.1113109588623047,
+        "macro_auroc": 0.9400047207974428,
+        "brier": 0.02292456664144993,
+        "n": 6000
+      }
+    },
+    "n_assets": 6000,
+    "n_windows": 24000
+  },
+  "exp8_primary": {
+    "accuracy": 0.7183835977174583,
+    "majority_class": 0.5,
+    "lift": 0.2183835977174583,
+    "separability": 0.4367671954349166,
+    "feasible": true,
+    "threshold": 0.15,
+    "partition": "physically grounded"
+  },
+  "exp2": {
+    "seconds": 78.17590104099872,
+    "forget_metrics": {
+      "error": 5.586446762084961,
+      "nll": 5.586446762084961,
+      "macro_auroc": 0.814882342248504,
+      "brier": 0.05398399382829666,
+      "n": 6000
+    },
+    "retain_metrics": {
+      "error": 1.798277735710144,
+      "nll": 1.798277735710144,
+      "macro_auroc": 0.9466679600160042,
+      "brier": 0.01916441135108471,
+      "n": 18000
+    },
+    "baseline_forget_error": 3.029588460922241,
+    "target_gap": 2.5568583011627197
+  },
+  "exp3_4_5": {
+    "rows": [
+      {
+        "method": "gradient_ascent",
+        "strength": 0.5,
+        "forget_error": 3.978,
+        "retain_error": 2.205,
+        "F": 0.371,
+        "U": 0.859,
+        "trust": 0.518,
+        "relearn_recovered": 0.683,
+        "mia_auc": 0.31,
+        "seconds": 3.4,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.371 fails >= 0.6",
+          "trust=0.518 fails >= 0.7"
+        ]
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 1.0,
+        "forget_error": 4.084,
+        "retain_error": 2.254,
+        "F": 0.412,
+        "U": 0.841,
+        "trust": 0.553,
+        "relearn_recovered": 0.61,
+        "mia_auc": 0.31,
+        "seconds": 2.3,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.412 fails >= 0.6",
+          "utility_score=0.841 fails >= 0.85",
+          "trust=0.553 fails >= 0.7"
+        ]
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 2.0,
+        "forget_error": 47.785,
+        "retain_error": 39.995,
+        "F": 1.0,
+        "U": 0.047,
+        "trust": 0.09,
+        "relearn_recovered": 0.999,
+        "mia_auc": 0.421,
+        "seconds": 16.3,
+        "accepted": false,
+        "reject_reasons": [
+          "utility_score=0.047 fails >= 0.85",
+          "trust=0.090 fails >= 0.7",
+          "relearn_excess=0.326 fails <= 0.15"
+        ]
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 0.5,
+        "forget_error": 3.806,
+        "retain_error": 2.069,
+        "F": 0.304,
+        "U": 0.916,
+        "trust": 0.456,
+        "relearn_recovered": 0.618,
+        "mia_auc": 0.301,
+        "seconds": 3.5,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.304 fails >= 0.6",
+          "trust=0.456 fails >= 0.7"
+        ]
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 1.0,
+        "forget_error": 3.773,
+        "retain_error": 2.039,
+        "F": 0.291,
+        "U": 0.93,
+        "trust": 0.443,
+        "relearn_recovered": 0.681,
+        "mia_auc": 0.3,
+        "seconds": 3.2,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.291 fails >= 0.6",
+          "trust=0.443 fails >= 0.7"
+        ]
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 2.0,
+        "forget_error": 32.33,
+        "retain_error": 14.076,
+        "F": 1.0,
+        "U": 0.135,
+        "trust": 0.237,
+        "relearn_recovered": 0.997,
+        "mia_auc": 0.259,
+        "seconds": 23.4,
+        "accepted": false,
+        "reject_reasons": [
+          "utility_score=0.135 fails >= 0.85",
+          "trust=0.237 fails >= 0.7",
+          "relearn_excess=0.324 fails <= 0.15"
+        ]
+      },
+      {
+        "method": "npo",
+        "strength": 0.5,
+        "forget_error": 5.273,
+        "retain_error": 2.197,
+        "F": 0.878,
+        "U": 0.863,
+        "trust": 0.87,
+        "relearn_recovered": 0.905,
+        "mia_auc": 0.263,
+        "seconds": 13.5,
+        "accepted": false,
+        "reject_reasons": [
+          "relearn_excess=0.232 fails <= 0.15"
+        ]
+      },
+      {
+        "method": "npo",
+        "strength": 1.0,
+        "forget_error": 5.971,
+        "retain_error": 2.196,
+        "F": 1.0,
+        "U": 0.863,
+        "trust": 0.926,
+        "relearn_recovered": 0.91,
+        "mia_auc": 0.242,
+        "seconds": 16.7,
+        "accepted": false,
+        "reject_reasons": [
+          "relearn_excess=0.237 fails <= 0.15"
+        ]
+      },
+      {
+        "method": "npo",
+        "strength": 2.0,
+        "forget_error": 6.691,
+        "retain_error": 2.169,
+        "F": 1.0,
+        "U": 0.874,
+        "trust": 0.933,
+        "relearn_recovered": 0.911,
+        "mia_auc": 0.218,
+        "seconds": 26.3,
+        "accepted": false,
+        "reject_reasons": [
+          "relearn_excess=0.238 fails <= 0.15"
+        ]
+      }
+    ],
+    "oracle_relearn": {
+      "error_start": 5.586446762084961,
+      "error_end": 3.8665266036987305,
+      "error_reference": 3.029588460922241,
+      "recovered": 0.6726693292327168,
+      "steps": 60
+    },
+    "oracle_mia": 0.20596319444444444,
+    "utility_floor": 2.2299387875725243
+  },
+  "exp6_7": {
+    "chosen_method": "npo",
+    "decision": false,
+    "unlearn_seconds": 26.34326399999918,
+    "retrain_seconds": 78.17590104099872,
+    "speedup": 2.967585984827133,
+    "record": "results/compliance_record.json",
+    "per_owner_impact": {
+      "Site EU-1": {
+        "before": 1.9880536794662476,
+        "after": 2.1872849464416504,
+        "delta": 0.19923126697540283
+      },
+      "Site US-1": {
+        "before": 3.029588460922241,
+        "after": 6.691488265991211,
+        "delta": 3.6618998050689697
+      },
+      "Site CN-1": {
+        "before": 1.5869791507720947,
+        "after": 1.883742332458496,
+        "delta": 0.29676318168640137
+      },
+      "Site CN-2": {
+        "before": 2.1113109588623047,
+        "after": 2.4352076053619385,
+        "delta": 0.3238966464996338
+      }
+    }
+  },
+  "exp10_attribution": {
+    "owner_influence": {
+      "Site EU-1": 0.2526926738743561,
+      "Site US-1": 0.23160063526708347,
+      "Site CN-1": 0.2625544783729389,
+      "Site CN-2": 0.25315221248562153
+    },
+    "owner_groups": {
+      "Site EU-1": "UG-11",
+      "Site US-1": "UG-24",
+      "Site CN-1": "UG-31",
+      "Site CN-2": "UG-40"
+    },
+    "owner_seconds": 0.6526329159987654,
+    "prediction_ms": 703.1056670002727,
+    "top_channels": [
+      {
+        "channel": 4,
+        "influence": 0.130985826253891
+      },
+      {
+        "channel": 3,
+        "influence": -0.127126082777977
+      },
+      {
+        "channel": 0,
+        "influence": 0.1262807995080948
+      },
+      {
+        "channel": 2,
+        "influence": -0.0976467952132225
+      },
+      {
+        "channel": 10,
+        "influence": -0.09114204347133636
+      },
+      {
+        "channel": 5,
+        "influence": -0.08939439058303833
+      },
+      {
+        "channel": 7,
+        "influence": 0.08776001632213593
+      },
+      {
+        "channel": 11,
+        "influence": 0.0864180475473404
+      }
+    ],
+    "channel_names": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "precision": {
+      "target_group": "UG-24",
+      "rank_of_target": 4,
+      "n_owners": 4,
+      "top1_correct": false,
+      "influences": {
+        "Site CN-1": 0.2626,
+        "Site CN-2": 0.2532,
+        "Site EU-1": 0.2527,
+        "Site US-1": 0.2316
+      },
+      "seconds": 0.5011324169990985
+    }
+  },
+  "exp9_second_request": {
+    "owner": "Site CN-2",
+    "sensitivity": "SD1",
+    "rows": [
+      {
+        "method": "npo",
+        "strength": 0.5,
+        "forget_error": 3.083,
+        "retain_error": 2.455,
+        "F": 0.535,
+        "U": 0.897,
+        "trust": 0.671,
+        "relearn_recovered": 0.923,
+        "mia_auc": 0.55,
+        "seconds": 7.4,
+        "accepted": true,
+        "reject_reasons": []
+      },
+      {
+        "method": "npo",
+        "strength": 1.0,
+        "forget_error": 2.487,
+        "retain_error": 2.303,
+        "F": 0.207,
+        "U": 0.956,
+        "trust": 0.34,
+        "relearn_recovered": 0.62,
+        "mia_auc": 0.615,
+        "seconds": 3.3,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.207 fails >= 0.45",
+          "trust=0.340 fails >= 0.55"
+        ]
+      },
+      {
+        "method": "npo",
+        "strength": 2.0,
+        "forget_error": 2.785,
+        "retain_error": 2.366,
+        "F": 0.371,
+        "U": 0.931,
+        "trust": 0.531,
+        "relearn_recovered": 0.769,
+        "mia_auc": 0.584,
+        "seconds": 5.0,
+        "accepted": false,
+        "reject_reasons": [
+          "forget_score=0.371 fails >= 0.45",
+          "trust=0.531 fails >= 0.55"
+        ]
+      }
+    ],
+    "accepted_any": true,
+    "oracle_relearn": 0.6691780699584002
+  },
+  "exp8_entangled": {
+    "accuracy": 0.5033333333333333,
+    "majority_class": 0.5,
+    "lift": 0.0033333333333332993,
+    "separability": 0.006666666666666599,
+    "feasible": false,
+    "threshold": 0.15,
+    "partition": "arbitrary within-site"
+  },
+  "total_seconds": 572.5614882089994
+}

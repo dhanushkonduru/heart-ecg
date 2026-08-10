@@ -1,14 +1,30 @@
 # The failure case, retained deliberately.
 #
-# Identical to config/challenge2021.yaml in every respect except ownership:
-# here two owners are carved out of a single source database by splitting its
-# record list in half. The records were made at one hospital, on one machine,
-# on one patient population, so the two "owners" are not distinguishable and
-# the model has learned one pattern supported by both.
+# Identical to config/challenge2021.yaml except in where the population comes
+# from and how it is divided. Here the whole population is one hospital's
+# records, split four ways. The records were made at one site, on one machine,
+# from one patient population, so the four "owners" are not distinguishable
+# and the model has learned one pattern supported by all of them.
 #
 # No parameter update can reduce the influence of one without damaging the
-# other, and the separability check is expected to refuse the request before
+# others, and the separability check is expected to refuse the request before
 # any removal is attempted. That refusal is the point of the configuration.
+#
+# Two construction details matter, and getting either wrong turns this into a
+# test of something else:
+#
+#   * The population must be a single site. If the retained pool contained
+#     other hospitals, the probe would separate *those* and report the
+#     partition as feasible for a reason that has nothing to do with the
+#     split under test.
+#
+#   * The split must be a seeded random draw, not a slice of the sorted
+#     record list. Record ids follow file order, which follows acquisition
+#     order, so a sorted slice divides the site by when each recording was
+#     made — and that is separable (0.23) because case mix and operators
+#     drift over time. A true random draw of the same records measures 0.09,
+#     below the feasibility threshold, which is what an arbitrary partition
+#     is supposed to look like.
 #
 # The clinically important instance of this is a single patient's withdrawal.
 # One patient's ECG is not separable from the rest of the population, so a
@@ -22,13 +38,9 @@ description: Arbitrary within-site partition, retained as the infeasible case
 source:
   path: data/challenge2021
   dx_mapping: data/dx_mapping_scored.csv
-  # Records per site, so every owner contributes the same volume.
   records_per_site: 1500
   sites:
-    - {name: ptb-xl,           id_offset: 1000000}
-    - {name: georgia,          id_offset: 2000000}
-    - {name: chapman_shaoxing, id_offset: 3000000}
-    - {name: ningbo,           id_offset: 4000000}
+    - {name: georgia, id_offset: 2000000}
 
 signal:
   resample_hz: 100
@@ -52,23 +64,19 @@ model:
   batch_size: 256
   beta_nll: 0.5
 
-# Georgia's records split down the middle. Same site, same equipment, same
-# population — an arbitrary line drawn through one owner's data.
 ownership:
-  - {site: ptb-xl,           owner: Site EU-1, department: Cardiology,
-     sensitivity: SD1, contract: "research use, renewing",
-     unlearning_group: UG-11}
-  - {site: georgia, fraction: [0.0, 0.5], owner: Site US-1,
+  - {site: georgia, fraction: [0.00, 0.25], owner: Site US-1,
      department: Cardiology, sensitivity: SD3,
      contract: "consent withdrawn, terminating", unlearning_group: UG-24}
-  - {site: georgia, fraction: [0.5, 1.0], owner: Site US-2,
+  - {site: georgia, fraction: [0.25, 0.50], owner: Site US-2,
      department: Cardiology, sensitivity: SD1,
      contract: "research use, renewing", unlearning_group: UG-25}
-  - {site: chapman_shaoxing, owner: Site CN-1, department: Emergency,
-     sensitivity: SD2, contract: "research use, renewing",
-     unlearning_group: UG-31}
-  - {site: ningbo,           owner: Site CN-2, department: Emergency,
-     sensitivity: SD1, contract: "n/a", unlearning_group: UG-40}
+  - {site: georgia, fraction: [0.50, 0.75], owner: Site US-3,
+     department: Emergency, sensitivity: SD2,
+     contract: "research use, renewing", unlearning_group: UG-26}
+  - {site: georgia, fraction: [0.75, 1.00], owner: Site US-4,
+     department: Emergency, sensitivity: SD1,
+     contract: "n/a", unlearning_group: UG-27}
 
 sensitivity_strength: {SD1: 0.5, SD2: 1.0, SD3: 2.0}
 

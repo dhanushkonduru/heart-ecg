@@ -26,9 +26,9 @@ from adapters.base import Windows
 
 @dataclass
 class SeparabilityResult:
-    accuracy: float
-    majority_class: float
-    lift: float               # accuracy above the majority baseline
+    accuracy: float           # balanced accuracy
+    majority_class: float     # chance level, 0.5 by construction
+    lift: float               # balanced accuracy above chance
     separability: float       # normalised to [0, 1]
     feasible: bool
     threshold: float
@@ -36,7 +36,7 @@ class SeparabilityResult:
     def summary(self) -> str:
         verdict = "FEASIBLE" if self.feasible else "NOT FEASIBLE"
         return (f"separability {self.separability:.3f} "
-                f"(accuracy {self.accuracy:.3f} vs majority "
+                f"(balanced accuracy {self.accuracy:.3f} vs chance "
                 f"{self.majority_class:.3f})  ->  {verdict}")
 
 
@@ -65,14 +65,25 @@ def measure(adapter, forget: Windows, retain: Windows,
         X, y = X[idx], y[idx]
 
     X = StandardScaler().fit_transform(X)
+
+    # Balanced accuracy under a class-weighted probe, not plain accuracy.
+    # A withdrawing owner is a minority of the population — one site in four,
+    # one hospital in a federation — so an unweighted probe minimises loss by
+    # predicting "retained" for everything, scores exactly the majority rate,
+    # and the normalised separability collapses to zero however distinct that
+    # owner really is. Measured that way three of the four sites here scored
+    # 0.00 while a class-weighted probe separated every one of them at AUC
+    # 0.70-0.83. The artefact grows with the imbalance, which is to say it is
+    # worst exactly when a request is most routine.
     acc = float(cross_val_score(
-        LogisticRegression(max_iter=2000), X, y, cv=3).mean())
-    majority = float(max(y.mean(), 1.0 - y.mean()))
+        LogisticRegression(max_iter=2000, class_weight="balanced"),
+        X, y, cv=3, scoring="balanced_accuracy").mean())
+    chance = 0.5                      # balanced accuracy is chance-centred
 
-    lift = acc - majority
-    # Normalise: 0 when at the majority baseline, 1 when perfectly separable.
-    sep = float(max(0.0, min(1.0, lift / max(1e-9, 1.0 - majority))))
+    lift = acc - chance
+    # Normalise: 0 at chance, 1 when perfectly separable.
+    sep = float(max(0.0, min(1.0, lift / chance)))
 
-    return SeparabilityResult(accuracy=acc, majority_class=majority,
+    return SeparabilityResult(accuracy=acc, majority_class=chance,
                               lift=lift, separability=sep,
                               feasible=sep >= threshold, threshold=threshold)

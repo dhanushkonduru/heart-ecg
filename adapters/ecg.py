@@ -384,9 +384,20 @@ class ECGAdapter(DomainAdapter):
             if "fraction" in spec:
                 # Used only by the entangled configuration, which splits one
                 # site between two owners to produce the infeasible case.
+                #
+                # The split is a seeded shuffle, not a slice of the sorted
+                # ids. Record ids follow file order, which follows acquisition
+                # order, so a sorted slice is a split by *when the recording
+                # was made* — and that is genuinely separable: the first and
+                # second halves of one site measured 0.23 apart, against 0.09
+                # for a true random draw of the same records. A failure case
+                # built on a sorted slice would therefore be testing batch
+                # drift and reporting it as owner separability.
                 lo, hi = spec["fraction"]
+                order = np.random.default_rng(
+                    int(self.cfg.get("seed", 42))).permutation(len(members))
                 a, b = int(lo * len(members)), int(hi * len(members))
-                members = members[a:b]
+                members = [members[i] for i in sorted(order[a:b])]
             blocks.append(OwnerBlock(
                 owner=spec["owner"], department=spec["department"],
                 sensitivity=spec["sensitivity"], contract=spec["contract"],

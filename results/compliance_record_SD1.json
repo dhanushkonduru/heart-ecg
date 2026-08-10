@@ -1,0 +1,56 @@
+{
+  "request_owner": "Site CN-2",
+  "unlearning_group": "UG-40",
+  "sensitivity": "SD1",
+  "resolve_ms": 2.1159579991945066,
+  "assets_removed": 1500,
+  "readings_removed": 1500,
+  "assets_retained": 4500,
+  "method": "npo",
+  "strength": 0.5,
+  "attempts": 3,
+  "verification": {
+    "method": "npo",
+    "strength": 0.5,
+    "forget_error": 3.083,
+    "retain_error": 2.455,
+    "F": 0.535,
+    "U": 0.897,
+    "trust": 0.671,
+    "relearn_recovered": 0.923,
+    "mia_auc": 0.55,
+    "seconds": 7.4
+  },
+  "gate": {
+    "forget_score": {
+      "value": 0.5355,
+      "requirement": ">= 0.45",
+      "pass": true
+    },
+    "utility_score": {
+      "value": 0.8969,
+      "requirement": ">= 0.85",
+      "pass": true
+    },
+    "trust": {
+      "value": 0.6706,
+      "requirement": ">= 0.55",
+      "pass": true
+    },
+    "relearn_excess": {
+      "value": 0.254,
+      "requirement": "<= 0.7",
+      "pass": true
+    },
+    "mia_auc": {
+      "value": 0.5503,
+      "requirement": "<= 0.65",
+      "pass": true
+    }
+  },
+  "accepted": true,
+  "unlearn_seconds": 7.425371041999824,
+  "retrain_seconds_avoided": 79.93228279199866,
+  "monitoring_interrupted": false,
+  "timestamp": 1786370317.9417431
+}

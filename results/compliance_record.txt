@@ -1,0 +1,28 @@
+==================================================================
+  CERTIFICATE OF ERASURE
+==================================================================
+  Requesting party      : Site US-1
+  Unlearning group      : UG-24 (SD3)
+  Scope resolved in     : 3.2 ms
+  Assets removed        : 1500
+  Readings removed      : 1500
+  Assets retained       : 4500
+
+  Procedure             : npo at strength 2.0
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 0.874
+    Trust               : 0.933
+    Relearn recovered   : 0.911
+    Membership AUC      : 0.218
+
+  Gate decision         : REJECTED
+
+  OPERATIONAL COST
+    Selective removal   : 26.3 s
+    Full retraining     : 78.2 s
+    Speed-up            : 3.0x
+    Monitoring halted   : no
+==================================================================

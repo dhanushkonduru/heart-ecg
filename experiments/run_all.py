@@ -131,7 +131,18 @@ def main() -> dict:
     # ---------------------------------------------------------------- 3-5
     hdr(3, "UNLEARNING SWEEP + ATTACKS (Experiments 3, 4, 5)")
     ver = adapter.cfg["verification"]
-    utility_floor = oracle.retain_error * 1.35
+    # The in-loop rollback guard enforces the same utility standard the gate
+    # will apply, rather than an unrelated constant. UtilityScore is
+    # retain_before / retain_after, so the largest retain error the tier will
+    # accept is retain_before / min_utility_score. Setting the guard looser
+    # than that — as a fixed multiple of the oracle's error does — lets every
+    # procedure run past the acceptance boundary and stop just outside it,
+    # which is what happened here: three NPO candidates landed at utility
+    # 0.822-0.848 against a threshold of 0.85 and were refused for damage the
+    # guard should have stopped.
+    tier = adapter.cfg["gate"]["tiers"][req.sensitivity]
+    retain_before = adapter.probe(base.model, retain_w)["error"]
+    utility_floor = retain_before / float(tier["min_utility_score"])
     strengths = [0.5, 1.0, 2.0]
     rows, best_per_method = [], {}
 
@@ -281,11 +292,15 @@ def main() -> dict:
         sample_entities=ver["relearn_sample_units"])
     print(f"oracle floor: {orc2_relearn.summary()}\n")
 
+    tier2 = adapter.cfg["gate"]["tiers"][req2.sensitivity]
+    utility_floor2 = (adapter.probe(base.model, r2set)["error"]
+                      / float(tier2["min_utility_score"]))
+
     rows2, best2 = [], None
     for s2 in strengths:
         r_ = unlearn(base.model, adapter, f2, r2set, method="npo", strength=s2,
                      ref_model=base.model,
-                     utility_floor=orc2.retain_error * 1.35)
+                     utility_floor=utility_floor2)
         rp = VerificationReport.build(r_, orc2.forget_error)
         at = relearning_attack(r_.model, adapter, f2,
                                reference_error=err_before2,
