@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+data/challenge2021/
+checkpoints/*.pt
+checkpoints/*.db
+.DS_Store

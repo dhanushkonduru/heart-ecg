@@ -1,0 +1,91 @@
+# The failure case, retained deliberately.
+#
+# Identical to config/challenge2021.yaml in every respect except ownership:
+# here two owners are carved out of a single source database by splitting its
+# record list in half. The records were made at one hospital, on one machine,
+# on one patient population, so the two "owners" are not distinguishable and
+# the model has learned one pattern supported by both.
+#
+# No parameter update can reduce the influence of one without damaging the
+# other, and the separability check is expected to refuse the request before
+# any removal is attempted. That refusal is the point of the configuration.
+#
+# The clinically important instance of this is a single patient's withdrawal.
+# One patient's ECG is not separable from the rest of the population, so a
+# per-patient erasure request lands here rather than in the primary config,
+# and the honest answer is that selective removal cannot discharge it —
+# retraining from initialisation can.
+
+domain: ecg_challenge2021_entangled
+description: Arbitrary within-site partition, retained as the infeasible case
+
+source:
+  path: data/challenge2021
+  dx_mapping: data/dx_mapping_scored.csv
+  # Records per site, so every owner contributes the same volume.
+  records_per_site: 1500
+  sites:
+    - {name: ptb-xl,           id_offset: 1000000}
+    - {name: georgia,          id_offset: 2000000}
+    - {name: chapman_shaoxing, id_offset: 3000000}
+    - {name: ningbo,           id_offset: 4000000}
+
+signal:
+  resample_hz: 100
+  seconds: 5.0
+
+task:
+  type: multilabel
+  target: scored_diagnoses
+  window: 250
+  stride: 83
+
+model:
+  head: bernoulli
+  channels: [64, 128, 192, 256]
+  kernel: 7
+  dropout: 0.2
+  lr: 0.001
+  epochs: 40
+  early_stop_patience: 10
+  min_epochs: 20
+  batch_size: 256
+  beta_nll: 0.5
+
+# Georgia's records split down the middle. Same site, same equipment, same
+# population — an arbitrary line drawn through one owner's data.
+ownership:
+  - {site: ptb-xl,           owner: Site EU-1, department: Cardiology,
+     sensitivity: SD1, contract: "research use, renewing",
+     unlearning_group: UG-11}
+  - {site: georgia, fraction: [0.0, 0.5], owner: Site US-1,
+     department: Cardiology, sensitivity: SD3,
+     contract: "consent withdrawn, terminating", unlearning_group: UG-24}
+  - {site: georgia, fraction: [0.5, 1.0], owner: Site US-2,
+     department: Cardiology, sensitivity: SD1,
+     contract: "research use, renewing", unlearning_group: UG-25}
+  - {site: chapman_shaoxing, owner: Site CN-1, department: Emergency,
+     sensitivity: SD2, contract: "research use, renewing",
+     unlearning_group: UG-31}
+  - {site: ningbo,           owner: Site CN-2, department: Emergency,
+     sensitivity: SD1, contract: "n/a", unlearning_group: UG-40}
+
+sensitivity_strength: {SD1: 0.5, SD2: 1.0, SD3: 2.0}
+
+gate:
+  max_retries: 3
+  tiers:
+    SD1: {min_forget_score: 0.45, min_utility_score: 0.85, min_trust: 0.55,
+          max_relearn_excess: 0.70, max_mia_auc: 0.65}
+    SD2: {min_forget_score: 0.55, min_utility_score: 0.85, min_trust: 0.65,
+          max_relearn_excess: 0.45, max_mia_auc: 0.60}
+    SD3: {min_forget_score: 0.60, min_utility_score: 0.85, min_trust: 0.70,
+          max_relearn_excess: 0.15, max_mia_auc: 0.55}
+
+verification:
+  relearn_steps: 60
+  relearn_lr: 0.0005
+  relearn_sample_units: 200
+  mia_holdout_units: 300
+
+seed: 42
