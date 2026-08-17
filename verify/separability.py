@@ -32,8 +32,12 @@ class SeparabilityResult:
     separability: float       # normalised to [0, 1]
     feasible: bool
     threshold: float
+    reliable: bool = True     # False when the forget set is too small to probe
+    note: str = ""
 
     def summary(self) -> str:
+        if not self.reliable:
+            return f"separability NOT MEASURABLE — {self.note}"
         verdict = "FEASIBLE" if self.feasible else "NOT FEASIBLE"
         return (f"separability {self.separability:.3f} "
                 f"(balanced accuracy {self.accuracy:.3f} vs chance "
@@ -42,7 +46,7 @@ class SeparabilityResult:
 
 def measure(adapter, forget: Windows, retain: Windows,
             threshold: float = 0.15, max_samples: int = 8000,
-            seed: int = 0) -> SeparabilityResult:
+            seed: int = 0, min_units: int = 30) -> SeparabilityResult:
     """How distinguishable is the target set from the retained set?
 
     A linear probe on summary features. Deliberately weak: if even a linear
@@ -54,6 +58,35 @@ def measure(adapter, forget: Windows, retain: Windows,
     features`. Hardcoding the window mean here would silently report every
     partition of a zero-mean signal as inseparable.
     """
+    # Validity floor. Below a handful of distinct records the estimate is not
+    # measuring separability, and reporting a number anyway is worse than
+    # reporting nothing.
+    #
+    # Measured on PTB-XL patients (experiments/patient_boundary.py): single
+    # patients scored a mean 0.72-0.94 and 705 of 706 cleared this very
+    # threshold — above the 0.437 that the whole four-hospital partition
+    # scores. Separability that *falls* as the forget set grows is
+    # backwards, and the inversion is the tell. With 4-40 forget windows
+    # against ~17,000 retained ones, each fold carries 1-7 positives, so a
+    # class-weighted probe (weight ~750 per positive) contorts to fit them
+    # and balanced accuracy quantises to 0, 0.5 or 1. Two patients with three
+    # recordings each scored 0.16 and 0.83 on the same instrument.
+    #
+    # So the probe cannot adjudicate a single-patient request. That does not
+    # make such a request feasible — it makes it unmeasurable here, which is
+    # the same practical answer the system already gives (refuse, retrain
+    # instead) but reached honestly rather than by a number that happened to
+    # land the right way.
+    n_units = len(np.unique(forget.entity_id))
+    if n_units < min_units:
+        return SeparabilityResult(
+            accuracy=float("nan"), majority_class=0.5, lift=float("nan"),
+            separability=float("nan"), feasible=False, threshold=threshold,
+            reliable=False,
+            note=(f"forget set holds {n_units} record(s); at least "
+                  f"{min_units} are needed for the probe to estimate "
+                  f"separability. Not measurable, therefore not attempted."))
+
     xf = adapter.separability_features(forget)
     xr = adapter.separability_features(retain)
     X = np.concatenate([xf, xr])
@@ -86,4 +119,5 @@ def measure(adapter, forget: Windows, retain: Windows,
 
     return SeparabilityResult(accuracy=acc, majority_class=chance,
                               lift=lift, separability=sep,
-                              feasible=sep >= threshold, threshold=threshold)
+                              feasible=sep >= threshold, threshold=threshold,
+                              reliable=True, note="")
