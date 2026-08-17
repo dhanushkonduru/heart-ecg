@@ -1,0 +1,71 @@
+# PTB-XL only, uncapped — the population for the per-patient separability
+# measurement.
+#
+# This config exists to answer a question the main population cannot: how much
+# does one patient have to contribute before their data becomes separable from
+# everyone else's? Answering it needs patients with more than one recording,
+# and PTB-XL is the only one of the four sources that ships patient linkage
+# (recovered by data/fetch_longitudinal.py).
+#
+# records_per_site is unset, so every PTB-XL record on disk is used rather
+# than the first 1,500. The site balancing that matters for the erasure
+# experiments is irrelevant here: this measurement never trains a model and
+# never compares owners. The separability probe is a linear probe on summary
+# features, so the curve is a property of the signals, not of a checkpoint.
+
+domain: ecg_challenge2021
+description: PTB-XL longitudinal subset, for per-patient separability
+
+source:
+  path: data/challenge2021
+  dx_mapping: data/dx_mapping_scored.csv
+  # No records_per_site: take everything available.
+  sites:
+    - {name: ptb-xl, id_offset: 1000000}
+
+signal:
+  resample_hz: 100
+  seconds: 5.0
+
+task:
+  type: multilabel
+  target: scored_diagnoses
+  window: 250
+  stride: 83
+
+model:
+  head: bernoulli
+  channels: [64, 128, 192, 256]
+  kernel: 7
+  dropout: 0.2
+  lr: 0.001
+  epochs: 40
+  early_stop_patience: 10
+  min_epochs: 20
+  batch_size: 256
+  beta_nll: 0.5
+
+ownership:
+  - {site: ptb-xl, owner: Site EU-1, department: Cardiology,
+     sensitivity: SD1, contract: "research use, renewing",
+     unlearning_group: UG-11}
+
+sensitivity_strength: {SD1: 0.5, SD2: 1.0, SD3: 2.0}
+
+gate:
+  max_retries: 3
+  tiers:
+    SD1: {min_forget_score: 0.45, min_utility_score: 0.85, min_trust: 0.55,
+          max_relearn_excess: 0.70, max_mia_auc: 0.65}
+    SD2: {min_forget_score: 0.55, min_utility_score: 0.85, min_trust: 0.65,
+          max_relearn_excess: 0.45, max_mia_auc: 0.60}
+    SD3: {min_forget_score: 0.60, min_utility_score: 0.85, min_trust: 0.70,
+          max_relearn_excess: 0.15, max_mia_auc: 0.55}
+
+verification:
+  relearn_steps: 60
+  relearn_lr: 0.0005
+  relearn_sample_units: 200
+  mia_holdout_units: 300
+
+seed: 42
