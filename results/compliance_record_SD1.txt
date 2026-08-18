@@ -3,7 +3,7 @@
 ==================================================================
   Requesting party      : Site CN-2
   Unlearning group      : UG-40 (SD1)
-  Scope resolved in     : 2.1 ms
+  Scope resolved in     : 3.3 ms
   Assets removed        : 1500
   Readings removed      : 1500
   Assets retained       : 4500
@@ -12,17 +12,17 @@
   Attempts required     : 3
 
   VERIFICATION
-    ForgetScore         : 0.535
-    UtilityScore        : 0.897
-    Trust               : 0.671
-    Relearn recovered   : 0.923
-    Membership AUC      : 0.55
+    ForgetScore         : 0.740
+    UtilityScore        : 0.890
+    Trust               : 0.808
+    Relearn recovered   : 0.965
+    Membership AUC      : 0.53
 
   Gate decision         : ACCEPTED
 
   OPERATIONAL COST
-    Selective removal   : 7.4 s
-    Full retraining     : 79.9 s
-    Speed-up            : 10.8x
+    Selective removal   : 7.3 s
+    Full retraining     : 70.0 s
+    Speed-up            : 9.5x
     Monitoring halted   : no
 ==================================================================

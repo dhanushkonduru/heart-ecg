@@ -2,7 +2,7 @@
   "request_owner": "Site US-1",
   "unlearning_group": "UG-24",
   "sensitivity": "SD3",
-  "resolve_ms": 3.2217919997492572,
+  "resolve_ms": 5.00562499996704,
   "assets_removed": 1500,
   "readings_removed": 1500,
   "assets_retained": 4500,
@@ -12,14 +12,14 @@
   "verification": {
     "method": "npo",
     "strength": 2.0,
-    "forget_error": 6.691,
-    "retain_error": 2.169,
+    "forget_error": 6.466,
+    "retain_error": 2.444,
     "F": 1.0,
-    "U": 0.874,
-    "trust": 0.933,
-    "relearn_recovered": 0.911,
-    "mia_auc": 0.218,
-    "seconds": 26.3
+    "U": 0.9,
+    "trust": 0.947,
+    "relearn_recovered": 0.991,
+    "mia_auc": 0.233,
+    "seconds": 23.8
   },
   "gate": {
     "forget_score": {
@@ -28,29 +28,29 @@
       "pass": true
     },
     "utility_score": {
-      "value": 0.874,
+      "value": 0.8999,
       "requirement": ">= 0.85",
       "pass": true
     },
     "trust": {
-      "value": 0.9328,
+      "value": 0.9473,
       "requirement": ">= 0.7",
       "pass": true
     },
     "relearn_excess": {
-      "value": 0.238,
+      "value": 0.1948,
       "requirement": "<= 0.15",
       "pass": false
     },
     "mia_auc": {
-      "value": 0.2178,
+      "value": 0.2334,
       "requirement": "<= 0.55",
       "pass": true
     }
   },
   "accepted": false,
-  "unlearn_seconds": 26.34326399999918,
-  "retrain_seconds_avoided": 78.17590104099872,
+  "unlearn_seconds": 23.820359457999984,
+  "retrain_seconds_avoided": 72.31405366599995,
   "monitoring_interrupted": false,
-  "timestamp": 1786370163.458943
+  "timestamp": 1787031204.641527
 }
