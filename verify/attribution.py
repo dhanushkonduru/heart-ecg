@@ -38,8 +38,9 @@ class ChannelAttribution:
 class OwnerAttribution:
     owner: str
     unlearning_group: str
-    influence: float
+    influence: float          # share of total learned information gain
     n_assets: int
+    gain: float = 0.0         # raw gain in nats, before normalisation
 
 
 @dataclass
@@ -132,6 +133,62 @@ def integrated_gradients(model, adapter, window: np.ndarray,
     )
 
 
+def lead_ablation(model, adapter, window: np.ndarray,
+                  target: int) -> AttributionRecord:
+    """Per-lead influence by ablation: zero one lead, measure the logit drop.
+
+    This replaces integrated gradients for per-lead attribution, because IG is
+    unsound on this architecture and the failure is total rather than
+    marginal.
+
+    The encoder group-normalises immediately after the stem, which makes the
+    network scale-invariant: measured on a real recording, the NSR logit is
+    -6.99 at the all-zero baseline and +3.87 at every scale from 0.01x to
+    1.0x. All of the evidence sits in a near-discontinuity at the origin, and
+    the straight path from a zero baseline spends its entire length on the
+    plateau. IG's 48 samples therefore integrate almost nothing: the raw
+    per-lead attributions summed to +0.0005 against a true logit gap of
+    +10.86, so after normalisation the twelve leads cancelled to exactly zero
+    no matter what the model predicted. The numbers looked like a
+    decomposition and were not one.
+
+    Ablation asks a question with no baseline path in it — how much worse is
+    the prediction without this lead — so scale invariance cannot swallow it.
+    On the same recording the drops sum to +3.63 against a logit of +3.87,
+    and lead II ranks first for sinus rhythm, which is the lead rhythm is
+    read from clinically. IG had ranked it fourth.
+
+    Positive means the lead supported the diagnosis: removing it cost
+    confidence. Negative means the lead argued against it.
+    """
+    t0 = time.perf_counter()
+    device = pick_device()
+    model = model.to(device).eval()
+
+    x = torch.from_numpy(window[None]).to(device)
+    with torch.no_grad():
+        full = float(model(x)[0, int(target)])
+        prob = float(torch.sigmoid(torch.tensor(full)))
+
+        drops = []
+        for c in range(x.shape[-1]):
+            xa = x.clone()
+            xa[0, :, c] = 0.0
+            drops.append(full - float(model(xa)[0, int(target)]))
+
+    per_channel = np.asarray(drops, dtype=np.float32)
+    denom = np.abs(per_channel).sum() or 1.0
+    per_channel = per_channel / denom
+
+    return AttributionRecord(
+        method="lead_ablation",
+        seconds=time.perf_counter() - t0,
+        prediction=prob,
+        channels=[ChannelAttribution(int(i), float(v))
+                  for i, v in enumerate(per_channel)],
+    )
+
+
 # ------------------------------------------------------------ per-owner
 def owner_influence(model, adapter, windows: Windows, store=None,
                     sample_per_owner: int = 800,
@@ -184,7 +241,8 @@ def owner_influence(model, adapter, windows: Windows, store=None,
 
     total = sum(gains.values()) or 1.0
     owners = [OwnerAttribution(owner=o, unlearning_group=meta[o][0],
-                               influence=v / total, n_assets=meta[o][1])
+                               influence=v / total, n_assets=meta[o][1],
+                               gain=v)
               for o, v in gains.items()]
 
     return AttributionRecord(method="learned_information_gain",
@@ -193,24 +251,67 @@ def owner_influence(model, adapter, windows: Windows, store=None,
 
 
 # ------------------------------------------------------------ validation
-def attribution_precision(model, adapter, windows: Windows,
-                          target_group: str, seed: int = 0) -> dict:
-    """Does attribution actually identify the right owner?
+def attribution_shift(model_before, model_after, adapter, windows: Windows,
+                      target_group: str, seed: int = 0) -> dict:
+    """Does attribution detect the removal it exists to document?
 
-    Because ownership here is declared rather than inferred, ground truth is
-    exact: we know which owner every window belongs to. This measures whether
-    the attribution engine's ranking recovers it, which no published
-    attribution study on industrial data has been able to check directly.
+    Ground truth is exact here, because ownership is declared at ingestion
+    rather than inferred: we know which owner was withdrawn. So the question
+    with a checkable answer is whether the withdrawn owner's learned
+    information gain falls furthest between the deployed model and the
+    unlearned one.
+
+    An earlier version of this check asked instead whether the *withdrawing*
+    owner ranked first by influence, and reported "not top-1" when it did
+    not. That measured nothing. Which owner withdraws is a legal event; how
+    much the model learned from an owner is a property of the data. Nothing
+    ties the two together, and with owners balanced by design — deliberately,
+    so that influence cannot be confounded with contribution size — the shares
+    sit near 1/n and their residual ordering tracks how well the model fits
+    each site, not who asked to leave. The metric could only fail, and its
+    failure would have carried no information.
+
+    Both models are scored against one untrained reference of identical
+    architecture and a fixed seed, on the same sampled windows, so the two
+    passes are comparable. Raw gain in nats is the primary signal; the
+    normalised share is compositional — one owner's fall lifts every other
+    owner's share arithmetically — and is reported second.
     """
-    rec = owner_influence(model, adapter, windows, seed=seed)
-    ranked = sorted(rec.owners, key=lambda o: -o.influence)
-    names = [o.unlearning_group for o in ranked]
-    rank = names.index(target_group) + 1 if target_group in names else -1
+    before = owner_influence(model_before, adapter, windows, seed=seed)
+    after = owner_influence(model_after, adapter, windows, seed=seed)
+
+    b = {o.unlearning_group: o for o in before.owners}
+    a = {o.unlearning_group: o for o in after.owners}
+
+    deltas = {}
+    for g, ob in b.items():
+        if g not in a:
+            continue
+        deltas[g] = {
+            "owner": ob.owner,
+            "gain_before": ob.gain,
+            "gain_after": a[g].gain,
+            "gain_delta": a[g].gain - ob.gain,
+            "share_before": ob.influence,
+            "share_after": a[g].influence,
+            "share_delta": a[g].influence - ob.influence,
+        }
+
+    # Largest fall in raw gain first.
+    ranked = sorted(deltas, key=lambda g: deltas[g]["gain_delta"])
+    rank = ranked.index(target_group) + 1 if target_group in ranked else -1
+
     return {
         "target_group": target_group,
         "rank_of_target": rank,
         "n_owners": len(ranked),
-        "top1_correct": bool(rank == 1),
-        "influences": {o.owner: round(o.influence, 4) for o in ranked},
-        "seconds": rec.seconds,
+        "detected": bool(rank == 1),
+        "target_gain_delta": deltas.get(target_group, {}).get("gain_delta"),
+        "largest_retained_gain_delta": min(
+            (d["gain_delta"] for g, d in deltas.items() if g != target_group),
+            default=None),
+        "per_owner": {deltas[g]["owner"]: {
+            k: round(v, 4) for k, v in deltas[g].items() if k != "owner"}
+            for g in ranked},
+        "seconds": before.seconds + after.seconds,
     }
