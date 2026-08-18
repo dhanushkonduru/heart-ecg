@@ -31,7 +31,7 @@ from unlearn.methods import METHODS, unlearn
 from unlearn.oracle import train_oracle
 from verify import separability
 from verify.attacks import membership_inference, relearning_attack
-from verify.attribution import (attribution_precision,
+from verify.attribution import (attribution_shift,
                                 integrated_gradients, owner_influence)
 from verify.metrics import VerificationReport
 
@@ -255,20 +255,28 @@ def main() -> dict:
     rec_pred.label = adapter.class_names()[target_class]
     print()
     print(rec_pred.render(adapter))
-    prec = attribution_precision(base.model, adapter, windows,
-                                 req.unlearning_group)
-    print(f"\n  target {req.unlearning_group} ranked "
-          f"{prec['rank_of_target']} of {prec['n_owners']} by influence"
-          f"  ({'correct' if prec['top1_correct'] else 'not top-1'})")
+    # Validation: attribution's job here is evidence, not discovery, so the
+    # checkable claim is that it registers the removal — the withdrawn owner's
+    # information gain must fall furthest between the deployed and unlearned
+    # models. r.model is the candidate the gate just ruled on.
+    shift = attribution_shift(base.model, r.model, adapter, windows,
+                              req.unlearning_group)
+    print(f"\n  withdrawn {req.unlearning_group} gain "
+          f"{shift['target_gain_delta']:+.3f} nats, largest retained fall "
+          f"{shift['largest_retained_gain_delta']:+.3f}")
+    print(f"  removal registered by attribution: "
+          f"{'yes' if shift['detected'] else 'NO'} "
+          f"(rank {shift['rank_of_target']} of {shift['n_owners']})")
     out["exp10_attribution"] = {
         "owner_influence": {o.owner: o.influence for o in rec_owner.owners},
+        "owner_gain": {o.owner: o.gain for o in rec_owner.owners},
         "owner_groups": {o.owner: o.unlearning_group for o in rec_owner.owners},
         "owner_seconds": rec_owner.seconds,
         "prediction_ms": rec_pred.seconds * 1000,
         "top_channels": [{"channel": c.channel, "influence": c.influence}
                          for c in rec_pred.top_channels(8)],
         "channel_names": getattr(adapter, "active_channels", []),
-        "precision": prec,
+        "shift": shift,
     }
 
     # -------------------------------------------------- second request
