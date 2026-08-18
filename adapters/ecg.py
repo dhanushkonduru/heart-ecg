@@ -186,8 +186,10 @@ class ECGAdapter(DomainAdapter):
             z = np.load(cache, allow_pickle=True)
             waves, ids, labels = z["waves"], z["entity_id"], z["labels"]
             sites = [str(s) for s in z["site"]]
+            stems = ([str(s) for s in z["stem"]] if "stem" in z.files
+                     else [""] * len(ids))
         else:
-            waves_l, ids_l, labels_l, sites_l = [], [], [], []
+            waves_l, ids_l, labels_l, sites_l, stems_l = [], [], [], [], []
             index = {c: i for i, c in enumerate(self.classes)}
 
             # Balancing the sites is a deliberate choice, not a convenience.
@@ -218,6 +220,11 @@ class ECGAdapter(DomainAdapter):
                     ids_l.append(offset + kept)
                     labels_l.append(y)
                     sites_l.append(name)
+                    # The source record's own stem, kept so an entity_id can
+                    # be traced back to the file it came from. Recovering
+                    # upstream metadata (PTB-XL patient linkage, for one)
+                    # needs that mapping and it is cheap to carry.
+                    stems_l.append(hea.stem)
                     kept += 1
                 print(f"  {name}: {kept} usable records of {len(heas)}")
 
@@ -230,12 +237,15 @@ class ECGAdapter(DomainAdapter):
             ids = np.asarray(ids_l, dtype=np.int64)
             labels = np.stack(labels_l)                     # (N, C)
             sites = sites_l
+            stems = stems_l
             cache.parent.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(cache, waves=waves, entity_id=ids,
-                                labels=labels, site=np.array(sites))
+                                labels=labels, site=np.array(sites),
+                                stem=np.array(stems))
 
         self._labels = {int(e): labels[i] for i, e in enumerate(ids)}
         self._site_of = {int(e): sites[i] for i, e in enumerate(ids)}
+        self.stem_of = {int(e): stems[i] for i, e in enumerate(ids)}
 
         n_rec, n_t, n_lead = waves.shape
         frame = pd.DataFrame(
