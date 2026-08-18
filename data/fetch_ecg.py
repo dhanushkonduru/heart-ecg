@@ -54,7 +54,7 @@ def _get(url: str, retries: int = 4) -> bytes:
     for _ in range(retries):
         try:
             req = urllib.request.Request(
-                url, headers={"User-Agent": "twin-forget/1.0 (research)"})
+                url, headers={"User-Agent": "heart-forget/1.0 (research)"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:

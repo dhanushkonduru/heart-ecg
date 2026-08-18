@@ -31,6 +31,7 @@ def main() -> None:
     e345, e67 = d["exp3_4_5"], d["exp6_7"]
     sep_a, sep_b = d["exp8_primary"], d["exp8_entangled"]
     e9 = d.get("exp9_second_request", {})
+    e10 = d.get("exp10_attribution", {})
 
     owner_rows = "".join(
         f"<tr><td>{o}</td><td class=n>{m['error']:.3f}</td>"
@@ -69,8 +70,23 @@ def main() -> None:
 
     n_rejected = sum(1 for r in e345["rows"] if not r["accepted"])
 
+    shift = e10.get("shift", {})
+    target_owner = e10.get("owner_groups", {})
+    target_owner = next((o for o, g in target_owner.items()
+                         if g == shift.get("target_group")), None)
+    attrib = "".join(
+        f"<tr class='{'acc' if o == target_owner else ''}'><td>{o}"
+        f"{' &larr; withdrawn' if o == target_owner else ''}</td>"
+        f"<td class=n>{v['gain_before']:.3f}</td>"
+        f"<td class=n>{v['gain_after']:.3f}</td>"
+        f"<td class='n {'good' if o == target_owner else ''}'>"
+        f"{v['gain_delta']:+.3f}</td>"
+        f"<td class=n>{v['share_before'] * 100:.1f}%</td>"
+        f"<td class=n>{v['share_after'] * 100:.1f}%</td></tr>"
+        for o, v in shift.get("per_owner", {}).items())
+
     html = f"""<!doctype html><meta charset=utf-8>
-<title>twin-forget results</title>
+<title>heart-forget results</title>
 <style>
 :root{{--navy:#16324F;--blue:#1F5F8B;--accent:#B3541E;--green:#1E6B45;
 --gray:#5A6B7B;--rule:#C8D6E2;--light:#F2F6FA}}
@@ -199,7 +215,8 @@ legal classification selecting a numerical threshold.</div>
 <b>Site-grounded partition</b> (owners are different hospitals, equipment
 and case mixes): separability {sep_a['separability']:.3f} &rarr;
 <b>{'feasible' if sep_a['feasible'] else 'refused'}</b>.<br>
-<b>Arbitrary within-site partition</b> (one hospital's records split in half):
+<b>Arbitrary within-site partition</b> (one hospital's records split four ways
+at random):
 separability {sep_b['separability']:.3f} &rarr;
 <b>{'feasible' if sep_b['feasible'] else 'refused'}</b>.<br><br>
 The second case is the boundary of the method, and it is where a
@@ -208,6 +225,32 @@ physiologically indistinguishable, the model has learned one pattern
 supported by both and no parameter update can separate them. The system
 detects this before attempting removal and says so, rather than producing a
 model that appears compliant and is not.</div>
+
+<h2>10 &middot; Knowledge attribution — evidence, not discovery</h2>
+<p>How much of the model's competence came from each owner, measured as
+learned information gain: the fall in negative log-likelihood on that owner's
+own data between an untrained model of identical architecture and the trained
+one. This is what the compliance record cites as justification. It is never
+used to <em>find</em> the target of an erasure request — that is an indexed
+lookup of provenance declared at ingestion.</p>
+<table><tr><th>Owner</th><th>gain before</th><th>gain after</th>
+<th>change</th><th>share before</th><th>share after</th></tr>
+{attrib}</table>
+<div class="note {'ok' if shift.get('detected') else ''}">
+<b>{'Removal registered.' if shift.get('detected')
+    else 'Removal not registered.'}</b>
+The withdrawn owner's information gain
+{'fell furthest' if shift.get('detected') else 'did not fall furthest'} —
+{shift.get('target_gain_delta', 0):+.3f} nats against
+{shift.get('largest_retained_gain_delta', 0):+.3f} for the steepest retained
+owner (rank {shift.get('rank_of_target', '—')} of
+{shift.get('n_owners', '—')}).<br><br>
+Shares are compositional — one owner's fall lifts every other owner's share
+arithmetically — so raw gain is the signal and share is context. Note that the
+<em>before</em> shares sit close to 1/n: owners are balanced at 1,500 records
+each by design, so that influence cannot be confounded with contribution size,
+and their residual ordering tracks how well the model fits each site rather
+than who asked to leave.</div>
 
 <h2>Certificate of erasure</h2>
 <pre>{open(f'{RESULTS}/compliance_record.txt').read()
