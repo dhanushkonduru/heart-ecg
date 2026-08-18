@@ -19,6 +19,7 @@ python -m data.fetch_ecg --fetch      # ~1.2 GB from PhysioNet, open access
 python -m experiments.run_all         # experiments 1-10, end to end
 python -m experiments.figures         # FIG 3-7
 python -m experiments.dashboard       # results/dashboard.html
+python -m service.run                 # live console on :8000
 ```
 
 ---
@@ -144,6 +145,7 @@ unlearn/     methods.py, oracle.py      GA / GD / NPO + gold standard
 verify/      metrics.py, attacks.py, separability.py, attribution.py
 gate.py                                 acceptance controller
 experiments/ run_all.py, figures.py, dashboard.py
+service/     api.py, console.html, run.py    live console
 ```
 
 ## Adding a domain
@@ -178,7 +180,7 @@ defines.
 
 ## Results
 
-One seeded run, 9.5 minutes on Apple MPS. Every figure regenerates from
+One seeded run, 8.9 minutes on Apple MPS. Every figure regenerates from
 `python -m experiments.run_all`.
 
 ### Baseline
@@ -233,10 +235,10 @@ by the governance tier of the withdrawn data rather than fixed globally.
 
 | | |
 |---|---|
-| Scope resolution | 3.2 ms (indexed lookup, 6,000 objects) |
-| Selective removal | 26.3 s |
-| Full retraining | 78.2 s |
-| **Speed-up** | **3.0×** |
+| Scope resolution | 3.7 ms (indexed lookup, 6,000 objects) |
+| Selective removal | 23.3 s |
+| Full retraining | 77.6 s |
+| **Speed-up** | **3.3×** |
 | Diagnostic service interrupted | no — deployed model stays in the inference path |
 
 ### Per-site impact of one erasure cycle
@@ -247,6 +249,35 @@ by the governance tier of the withdrawn data rather than fixed globally.
 | **Site US-1** | 3.030 | 6.692 | **+3.662**  ← withdrawn |
 | Site CN-1 | 1.587 | 1.884 | +0.297 |
 | Site CN-2 | 2.111 | 2.435 | +0.324 |
+
+### Attribution — evidence, not discovery
+
+How much of the model's competence came from each owner, measured as learned
+information gain: the fall in NLL on that owner's own data between an
+untrained model of identical architecture and the trained one. The compliance
+record cites this as justification. It is never used to *find* the target of
+an erasure request — that is an indexed lookup of provenance declared at
+ingestion.
+
+| Owner | gain before | after | change | share before | after |
+|---|---|---|---|---|---|
+| **Site US-1** | 13.536 | 9.903 | **−3.633** | 23.2% | 18.4% |
+| Site CN-2 | 14.795 | 14.466 | −0.329 | 25.3% | 26.8% |
+| Site CN-1 | 15.345 | 15.073 | −0.272 | 26.3% | 27.9% |
+| Site EU-1 | 14.769 | 14.503 | −0.266 | 25.3% | 26.9% |
+
+The withdrawn owner's gain falls **11× further** than any retained owner's —
+rank 1 of 4. That is the checkable claim, and the reason it is checkable is
+that ownership here is declared rather than inferred, so ground truth is
+exact.
+
+Shares are compositional: one owner's fall lifts every other owner's share
+arithmetically, which is why raw gain in nats is the signal and share is only
+context. The *before* shares sit close to 1/n because owners are balanced at
+1,500 records each by design — so that influence cannot be confounded with
+contribution size — and their residual ordering tracks how well the model fits
+each site (CN-1 best at NLL 1.587, US-1 worst at 3.030), not who asked to
+leave.
 
 ### Separability boundary
 
@@ -259,7 +290,7 @@ Where two owners' records come from one site, one machine and one population,
 the model has learned one pattern supported by both and no parameter update
 can separate them. The system detects this before attempting removal.
 
-## Three measurement traps found on the way here
+## Four measurement traps found on the way here
 
 Each of these produced a plausible, wrong number before it was caught. They
 are documented because the wrong numbers looked entirely reasonable.
@@ -281,9 +312,75 @@ when a request is most routine.
 record id splits it by acquisition order, and case mix drifts over time: the
 two halves measured 0.233 apart, which would have been reported as an
 arbitrary partition proving nothing. A seeded random draw of the same records
-measures 0.090.
+measures 0.007.
 
-## Not yet ported from twin-forget
+**The attribution check was validating a claim nobody should hold.** It asked
+whether the *withdrawing* owner ranked first by influence, and reported "not
+top-1" when it did not. That measured nothing. Which owner withdraws is a
+legal event; how much the model learned from an owner is a property of the
+data. Nothing ties the two together — and with owners balanced by design so
+that influence cannot be confounded with contribution size, the shares sit
+near 1/n and their residual ordering tracks model fit, not the request. The
+metric could only fail, and its failure carried no information. Replaced by
+the question that does have ground truth: does the withdrawn owner's
+information gain fall furthest once the removal has run? It does, by 11×.
 
-The live FastAPI console and its 3D asset viewer are jet-engine geometry and
-have no equivalent here; a cardiac version is a separate build.
+## The live console
+
+```bash
+python -m service.run          # http://127.0.0.1:8000/console
+```
+
+Boots the cached recordings, the provenance store and the trained checkpoint,
+then serves the four operations that define the system as a single page.
+
+Where the jet-engine build rendered gas-path geometry, the asset here is a
+12-lead recording — so the viewer draws the waveform itself, on ECG paper, at
+the 100 Hz the model consumes, with each lead coloured and signed by its
+integrated-gradients influence on the diagnosis being explained. The record is
+5 s and the model reads 2.5 s, so the viewer scrolls that window across the
+trace the way a bedside monitor does. What the console shows is what the
+network saw.
+
+The twin is driven by an ingestion clock rather than a finished table. Each
+tick admits the next recording from each site, stamps it with that site's
+declared provenance, and runs the deployed model over it — which is the claim
+being demonstrated: provenance is attached on arrival, never inferred
+afterwards. A site whose data has been erased stops contributing to the feed.
+
+This is the counterpart of the jet-engine console's cycle replay, and it is
+deliberately not the same quantity. There a tick advanced every engine one
+operating cycle, because a turbofan degrades and its remaining life is the
+thing worth watching. An ECG does not degrade; the patient is not the asset.
+What evolves here is the repository — which records the model has been given,
+and under whose contract — so that is what the clock advances.
+
+| Endpoint | |
+|---|---|
+| `GET /console` | the page |
+| `GET /api` | service state, owner inventory |
+| `GET /records` | recordings, filtered by owner |
+| `POST /sim/step` | admit the next recordings, stamp and diagnose them |
+| `POST /sim/reset` | rewind the ingestion clock |
+| `GET /twin/all` | every site's twin state + the arrival feed |
+| `GET /twin/{id}` | one recording's provenance stamp |
+| `GET /twin/{id}/ecg` | the full 5 s 12-lead waveform behind it |
+| `GET /predict/{id}` | diagnosis + per-lead attribution |
+| `GET /attribution/owners` | whose data built this model |
+| `POST /erasure-request` | resolve, feasibility, unlearn, attack, gate |
+| `GET /erasure-report/{id}` | the compliance certificate |
+
+An erasure request runs the real machinery, not a replay: it resolves scope by
+indexed lookup, refuses on the feasibility signal before touching a parameter,
+and runs the relearning and membership attacks live against the candidate
+before the gate rules. A rejected candidate is discarded and the model already
+in service keeps answering — `POST /reset` restores the baseline so the cycle
+can be shown twice.
+
+One limit worth stating. A ForgetScore needs an oracle retrained from
+scratch, which costs ~78 s, so the service loads the oracles the pipeline
+measured rather than retraining per request. Only the owners the pipeline
+exercised have one. Every response reports `oracle_error_source` and
+`oracle_relearn_source` as `measured` or `derived`, and the console prints a
+warning when either is derived, so a number standing in for a measurement is
+never silently presented as one.
