@@ -1,0 +1,28 @@
+==================================================================
+  CERTIFICATE OF ERASURE
+==================================================================
+  Requesting party      : Site CN-2
+  Unlearning group      : UG-40 (SD1)
+  Scope resolved in     : 3.3 ms
+  Assets removed        : 1500
+  Readings removed      : 1500
+  Assets retained       : 4500
+
+  Procedure             : npo at strength 0.5
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 0.740
+    UtilityScore        : 0.890
+    Trust               : 0.808
+    Relearn recovered   : 0.965
+    Membership AUC      : 0.53
+
+  Gate decision         : ACCEPTED
+
+  OPERATIONAL COST
+    Selective removal   : 7.3 s
+    Full retraining     : 70.0 s
+    Speed-up            : 9.5x
+    Monitoring halted   : no
+==================================================================

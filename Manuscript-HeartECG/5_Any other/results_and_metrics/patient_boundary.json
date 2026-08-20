@@ -1,0 +1,5028 @@
+{
+ "config": "config/challenge2021_longitudinal.yaml",
+ "threshold": 0.15,
+ "recordings": 4350,
+ "patients_measured": 706,
+ "by_n": {
+  "1": {
+   "patients": 200,
+   "mean": 0.7245,
+   "max": 1.0,
+   "p95": 0.9999,
+   "n_feasible": 199
+  },
+  "2": {
+   "patients": 185,
+   "mean": 0.8261,
+   "max": 1.0,
+   "p95": 0.9997,
+   "n_feasible": 185
+  },
+  "3": {
+   "patients": 150,
+   "mean": 0.828,
+   "max": 1.0,
+   "p95": 0.9996,
+   "n_feasible": 150
+  },
+  "4": {
+   "patients": 99,
+   "mean": 0.8004,
+   "max": 1.0,
+   "p95": 0.9997,
+   "n_feasible": 99
+  },
+  "5": {
+   "patients": 44,
+   "mean": 0.7717,
+   "max": 0.9997,
+   "p95": 0.9996,
+   "n_feasible": 44
+  },
+  "6": {
+   "patients": 15,
+   "mean": 0.8231,
+   "max": 0.9982,
+   "p95": 0.9523,
+   "n_feasible": 15
+  },
+  "7": {
+   "patients": 5,
+   "mean": 0.8249,
+   "max": 0.9995,
+   "p95": 0.9994,
+   "n_feasible": 5
+  },
+  "8": {
+   "patients": 4,
+   "mean": 0.8007,
+   "max": 0.9313,
+   "p95": 0.9145,
+   "n_feasible": 4
+  },
+  "9": {
+   "patients": 3,
+   "mean": 0.9361,
+   "max": 0.9986,
+   "p95": 0.992,
+   "n_feasible": 3
+  },
+  "10": {
+   "patients": 1,
+   "mean": 0.8545,
+   "max": 0.8545,
+   "p95": 0.8545,
+   "n_feasible": 1
+  }
+ },
+ "site_level": {
+  "n_records": 1500,
+  "separability": 0.4368
+ },
+ "any_feasible": true,
+ "rows": [
+  {
+   "patient_id": 1528,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 21206,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 11729,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 2844,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 21516,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 11556,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 21073,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 16504,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6652,
+   "feasible": true
+  },
+  {
+   "patient_id": 10005,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 14666,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 11017,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 20055,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 5324,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 12722,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 4602,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 1996,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 4880,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 14715,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 7335,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 13333,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 18471,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 3818,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 14816,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 2808,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3332,
+   "feasible": true
+  },
+  {
+   "patient_id": 6371,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 20790,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 16832,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 2415,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 16011,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 18995,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6647,
+   "feasible": true
+  },
+  {
+   "patient_id": 8198,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 15919,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 20202,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 7301,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 14505,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 17664,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 8426,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 15478,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 17152,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 10017,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 5464,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 18602,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 2111,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 13092,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 13629,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 19509,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 17583,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 10192,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 15872,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 20815,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 11821,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3327,
+   "feasible": true
+  },
+  {
+   "patient_id": 18008,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3328,
+   "feasible": true
+  },
+  {
+   "patient_id": 748,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 1977,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 7528,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3332,
+   "feasible": true
+  },
+  {
+   "patient_id": 9857,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 10024,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 20001,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 11738,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 8916,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 14278,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 12275,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6655,
+   "feasible": true
+  },
+  {
+   "patient_id": 3778,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3331,
+   "feasible": true
+  },
+  {
+   "patient_id": 2205,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 17476,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6655,
+   "feasible": true
+  },
+  {
+   "patient_id": 5336,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.0,
+   "feasible": false
+  },
+  {
+   "patient_id": 7818,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 18783,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 21322,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 15479,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6654,
+   "feasible": true
+  },
+  {
+   "patient_id": 16622,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 7770,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3327,
+   "feasible": true
+  },
+  {
+   "patient_id": 20485,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 14144,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 8559,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 20962,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9987,
+   "feasible": true
+  },
+  {
+   "patient_id": 12833,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 18781,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3328,
+   "feasible": true
+  },
+  {
+   "patient_id": 7610,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 16736,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 5780,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 6669,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 13196,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 8256,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 5911,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 12163,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 6776,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 8367,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 15946,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 19841,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 21449,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3327,
+   "feasible": true
+  },
+  {
+   "patient_id": 12202,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 21514,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 1413,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3323,
+   "feasible": true
+  },
+  {
+   "patient_id": 7901,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 2412,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3331,
+   "feasible": true
+  },
+  {
+   "patient_id": 16524,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 8015,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 5208,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 21259,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 21060,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 21003,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6667,
+   "feasible": true
+  },
+  {
+   "patient_id": 12588,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 947,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 7503,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3322,
+   "feasible": true
+  },
+  {
+   "patient_id": 16507,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 3019,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6667,
+   "feasible": true
+  },
+  {
+   "patient_id": 16944,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 16266,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6654,
+   "feasible": true
+  },
+  {
+   "patient_id": 6526,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3331,
+   "feasible": true
+  },
+  {
+   "patient_id": 11719,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 16038,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 2737,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 19574,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 17261,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 6646,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 8943,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3322,
+   "feasible": true
+  },
+  {
+   "patient_id": 4552,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 3059,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 11820,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 9636,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 18400,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 17520,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 18932,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 19225,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 19004,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 9032,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 20701,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 9977,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 19471,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 11476,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 3300,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 13818,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3331,
+   "feasible": true
+  },
+  {
+   "patient_id": 17286,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 12006,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 11005,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6653,
+   "feasible": true
+  },
+  {
+   "patient_id": 10178,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 12245,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3328,
+   "feasible": true
+  },
+  {
+   "patient_id": 5382,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6667,
+   "feasible": true
+  },
+  {
+   "patient_id": 1652,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 12434,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9984,
+   "feasible": true
+  },
+  {
+   "patient_id": 2642,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6667,
+   "feasible": true
+  },
+  {
+   "patient_id": 21026,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 9289,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 1750,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 8723,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 12288,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 4426,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 14026,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 19106,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 6161,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 17783,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 12433,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 4909,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6667,
+   "feasible": true
+  },
+  {
+   "patient_id": 2143,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 19550,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 9622,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3332,
+   "feasible": true
+  },
+  {
+   "patient_id": 2452,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 5375,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 7272,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 18459,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6649,
+   "feasible": true
+  },
+  {
+   "patient_id": 20792,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 14329,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 21443,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 13797,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 16529,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 14919,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 753,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3331,
+   "feasible": true
+  },
+  {
+   "patient_id": 21648,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 3891,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3318,
+   "feasible": true
+  },
+  {
+   "patient_id": 20584,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 3382,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 20394,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6662,
+   "feasible": true
+  },
+  {
+   "patient_id": 14198,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3326,
+   "feasible": true
+  },
+  {
+   "patient_id": 20462,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 1020,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 18383,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 10144,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 10010,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 15506,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6659,
+   "feasible": true
+  },
+  {
+   "patient_id": 9056,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3321,
+   "feasible": true
+  },
+  {
+   "patient_id": 11539,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 17973,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9977,
+   "feasible": true
+  },
+  {
+   "patient_id": 16118,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 10694,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 18897,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.3325,
+   "feasible": true
+  },
+  {
+   "patient_id": 20112,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.333,
+   "feasible": true
+  },
+  {
+   "patient_id": 3306,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 5020,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 999,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 10532,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 3816,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 12132,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 4108,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6665,
+   "feasible": true
+  },
+  {
+   "patient_id": 978,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 4766,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6654,
+   "feasible": true
+  },
+  {
+   "patient_id": 2132,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6663,
+   "feasible": true
+  },
+  {
+   "patient_id": 17710,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 19065,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 1339,
+   "n_records": 1,
+   "n_windows": 4,
+   "separability": 0.6664,
+   "feasible": true
+  },
+  {
+   "patient_id": 302,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8869,
+   "feasible": true
+  },
+  {
+   "patient_id": 304,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.721,
+   "feasible": true
+  },
+  {
+   "patient_id": 305,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8888,
+   "feasible": true
+  },
+  {
+   "patient_id": 306,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8323,
+   "feasible": true
+  },
+  {
+   "patient_id": 307,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6642,
+   "feasible": true
+  },
+  {
+   "patient_id": 308,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 309,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 310,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 312,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7215,
+   "feasible": true
+  },
+  {
+   "patient_id": 313,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8323,
+   "feasible": true
+  },
+  {
+   "patient_id": 315,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9987,
+   "feasible": true
+  },
+  {
+   "patient_id": 316,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7217,
+   "feasible": true
+  },
+  {
+   "patient_id": 317,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8316,
+   "feasible": true
+  },
+  {
+   "patient_id": 318,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 319,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6097,
+   "feasible": true
+  },
+  {
+   "patient_id": 320,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.72,
+   "feasible": true
+  },
+  {
+   "patient_id": 321,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.61,
+   "feasible": true
+  },
+  {
+   "patient_id": 322,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7195,
+   "feasible": true
+  },
+  {
+   "patient_id": 323,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8885,
+   "feasible": true
+  },
+  {
+   "patient_id": 324,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7207,
+   "feasible": true
+  },
+  {
+   "patient_id": 325,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7757,
+   "feasible": true
+  },
+  {
+   "patient_id": 326,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.721,
+   "feasible": true
+  },
+  {
+   "patient_id": 329,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7207,
+   "feasible": true
+  },
+  {
+   "patient_id": 330,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8325,
+   "feasible": true
+  },
+  {
+   "patient_id": 332,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.888,
+   "feasible": true
+  },
+  {
+   "patient_id": 333,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7213,
+   "feasible": true
+  },
+  {
+   "patient_id": 334,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7203,
+   "feasible": true
+  },
+  {
+   "patient_id": 335,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 337,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8885,
+   "feasible": true
+  },
+  {
+   "patient_id": 338,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 339,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8315,
+   "feasible": true
+  },
+  {
+   "patient_id": 340,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8322,
+   "feasible": true
+  },
+  {
+   "patient_id": 341,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6082,
+   "feasible": true
+  },
+  {
+   "patient_id": 342,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.609,
+   "feasible": true
+  },
+  {
+   "patient_id": 344,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8863,
+   "feasible": true
+  },
+  {
+   "patient_id": 345,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 346,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 349,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9985,
+   "feasible": true
+  },
+  {
+   "patient_id": 350,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7764,
+   "feasible": true
+  },
+  {
+   "patient_id": 351,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.5546,
+   "feasible": true
+  },
+  {
+   "patient_id": 352,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 353,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8331,
+   "feasible": true
+  },
+  {
+   "patient_id": 354,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8322,
+   "feasible": true
+  },
+  {
+   "patient_id": 355,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 356,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 357,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 358,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8325,
+   "feasible": true
+  },
+  {
+   "patient_id": 359,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.721,
+   "feasible": true
+  },
+  {
+   "patient_id": 360,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7198,
+   "feasible": true
+  },
+  {
+   "patient_id": 361,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8328,
+   "feasible": true
+  },
+  {
+   "patient_id": 362,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8333,
+   "feasible": true
+  },
+  {
+   "patient_id": 363,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 364,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 365,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.61,
+   "feasible": true
+  },
+  {
+   "patient_id": 367,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8879,
+   "feasible": true
+  },
+  {
+   "patient_id": 368,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7213,
+   "feasible": true
+  },
+  {
+   "patient_id": 369,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8323,
+   "feasible": true
+  },
+  {
+   "patient_id": 370,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8316,
+   "feasible": true
+  },
+  {
+   "patient_id": 371,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6089,
+   "feasible": true
+  },
+  {
+   "patient_id": 372,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6099,
+   "feasible": true
+  },
+  {
+   "patient_id": 374,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7217,
+   "feasible": true
+  },
+  {
+   "patient_id": 375,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7206,
+   "feasible": true
+  },
+  {
+   "patient_id": 377,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8322,
+   "feasible": true
+  },
+  {
+   "patient_id": 378,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.72,
+   "feasible": true
+  },
+  {
+   "patient_id": 379,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8327,
+   "feasible": true
+  },
+  {
+   "patient_id": 380,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8318,
+   "feasible": true
+  },
+  {
+   "patient_id": 381,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4147,
+   "feasible": true
+  },
+  {
+   "patient_id": 382,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 383,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7216,
+   "feasible": true
+  },
+  {
+   "patient_id": 384,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6095,
+   "feasible": true
+  },
+  {
+   "patient_id": 385,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8331,
+   "feasible": true
+  },
+  {
+   "patient_id": 386,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.833,
+   "feasible": true
+  },
+  {
+   "patient_id": 387,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 388,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8298,
+   "feasible": true
+  },
+  {
+   "patient_id": 389,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 390,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 391,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8327,
+   "feasible": true
+  },
+  {
+   "patient_id": 393,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5547,
+   "feasible": true
+  },
+  {
+   "patient_id": 394,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 396,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 397,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.3312,
+   "feasible": true
+  },
+  {
+   "patient_id": 398,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7193,
+   "feasible": true
+  },
+  {
+   "patient_id": 399,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8869,
+   "feasible": true
+  },
+  {
+   "patient_id": 400,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7207,
+   "feasible": true
+  },
+  {
+   "patient_id": 401,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8881,
+   "feasible": true
+  },
+  {
+   "patient_id": 403,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 404,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8312,
+   "feasible": true
+  },
+  {
+   "patient_id": 405,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5543,
+   "feasible": true
+  },
+  {
+   "patient_id": 406,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8323,
+   "feasible": true
+  },
+  {
+   "patient_id": 407,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 408,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6648,
+   "feasible": true
+  },
+  {
+   "patient_id": 410,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 411,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8323,
+   "feasible": true
+  },
+  {
+   "patient_id": 412,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 413,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8873,
+   "feasible": true
+  },
+  {
+   "patient_id": 414,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.72,
+   "feasible": true
+  },
+  {
+   "patient_id": 415,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7212,
+   "feasible": true
+  },
+  {
+   "patient_id": 416,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.831,
+   "feasible": true
+  },
+  {
+   "patient_id": 418,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7216,
+   "feasible": true
+  },
+  {
+   "patient_id": 419,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6077,
+   "feasible": true
+  },
+  {
+   "patient_id": 420,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 421,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7768,
+   "feasible": true
+  },
+  {
+   "patient_id": 422,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6096,
+   "feasible": true
+  },
+  {
+   "patient_id": 423,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8331,
+   "feasible": true
+  },
+  {
+   "patient_id": 424,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7208,
+   "feasible": true
+  },
+  {
+   "patient_id": 425,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8306,
+   "feasible": true
+  },
+  {
+   "patient_id": 427,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7213,
+   "feasible": true
+  },
+  {
+   "patient_id": 428,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 429,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8054,
+   "feasible": true
+  },
+  {
+   "patient_id": 430,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 431,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7215,
+   "feasible": true
+  },
+  {
+   "patient_id": 432,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 434,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 435,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.5497,
+   "feasible": true
+  },
+  {
+   "patient_id": 436,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8327,
+   "feasible": true
+  },
+  {
+   "patient_id": 437,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 438,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8316,
+   "feasible": true
+  },
+  {
+   "patient_id": 439,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.609,
+   "feasible": true
+  },
+  {
+   "patient_id": 440,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8325,
+   "feasible": true
+  },
+  {
+   "patient_id": 441,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 442,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7763,
+   "feasible": true
+  },
+  {
+   "patient_id": 443,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7196,
+   "feasible": true
+  },
+  {
+   "patient_id": 444,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 445,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 446,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7768,
+   "feasible": true
+  },
+  {
+   "patient_id": 447,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 448,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9986,
+   "feasible": true
+  },
+  {
+   "patient_id": 449,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.4985,
+   "feasible": true
+  },
+  {
+   "patient_id": 450,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 451,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 452,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8328,
+   "feasible": true
+  },
+  {
+   "patient_id": 453,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7218,
+   "feasible": true
+  },
+  {
+   "patient_id": 454,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6652,
+   "feasible": true
+  },
+  {
+   "patient_id": 455,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 456,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7215,
+   "feasible": true
+  },
+  {
+   "patient_id": 457,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.721,
+   "feasible": true
+  },
+  {
+   "patient_id": 458,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7202,
+   "feasible": true
+  },
+  {
+   "patient_id": 459,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 460,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 461,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8331,
+   "feasible": true
+  },
+  {
+   "patient_id": 462,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.832,
+   "feasible": true
+  },
+  {
+   "patient_id": 463,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.665,
+   "feasible": true
+  },
+  {
+   "patient_id": 465,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.833,
+   "feasible": true
+  },
+  {
+   "patient_id": 466,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7198,
+   "feasible": true
+  },
+  {
+   "patient_id": 467,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7775,
+   "feasible": true
+  },
+  {
+   "patient_id": 470,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 471,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8317,
+   "feasible": true
+  },
+  {
+   "patient_id": 472,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 473,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7203,
+   "feasible": true
+  },
+  {
+   "patient_id": 475,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8318,
+   "feasible": true
+  },
+  {
+   "patient_id": 477,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8311,
+   "feasible": true
+  },
+  {
+   "patient_id": 478,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 479,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7216,
+   "feasible": true
+  },
+  {
+   "patient_id": 481,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7208,
+   "feasible": true
+  },
+  {
+   "patient_id": 482,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7207,
+   "feasible": true
+  },
+  {
+   "patient_id": 483,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8326,
+   "feasible": true
+  },
+  {
+   "patient_id": 484,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 485,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7211,
+   "feasible": true
+  },
+  {
+   "patient_id": 486,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7765,
+   "feasible": true
+  },
+  {
+   "patient_id": 487,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.721,
+   "feasible": true
+  },
+  {
+   "patient_id": 488,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 490,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8331,
+   "feasible": true
+  },
+  {
+   "patient_id": 491,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8871,
+   "feasible": true
+  },
+  {
+   "patient_id": 492,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9985,
+   "feasible": true
+  },
+  {
+   "patient_id": 493,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 494,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8322,
+   "feasible": true
+  },
+  {
+   "patient_id": 509,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5528,
+   "feasible": true
+  },
+  {
+   "patient_id": 511,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.397,
+   "feasible": true
+  },
+  {
+   "patient_id": 522,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7758,
+   "feasible": true
+  },
+  {
+   "patient_id": 530,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7774,
+   "feasible": true
+  },
+  {
+   "patient_id": 536,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 543,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.776,
+   "feasible": true
+  },
+  {
+   "patient_id": 554,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.609,
+   "feasible": true
+  },
+  {
+   "patient_id": 555,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 565,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 569,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8883,
+   "feasible": true
+  },
+  {
+   "patient_id": 584,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7775,
+   "feasible": true
+  },
+  {
+   "patient_id": 585,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6647,
+   "feasible": true
+  },
+  {
+   "patient_id": 593,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.664,
+   "feasible": true
+  },
+  {
+   "patient_id": 601,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8883,
+   "feasible": true
+  },
+  {
+   "patient_id": 617,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.4388,
+   "feasible": true
+  },
+  {
+   "patient_id": 621,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8886,
+   "feasible": true
+  },
+  {
+   "patient_id": 624,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7767,
+   "feasible": true
+  },
+  {
+   "patient_id": 627,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 637,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 639,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5531,
+   "feasible": true
+  },
+  {
+   "patient_id": 645,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5807,
+   "feasible": true
+  },
+  {
+   "patient_id": 648,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.315,
+   "feasible": true
+  },
+  {
+   "patient_id": 652,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 653,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5538,
+   "feasible": true
+  },
+  {
+   "patient_id": 7934,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 8023,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6657,
+   "feasible": true
+  },
+  {
+   "patient_id": 8054,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 8055,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9149,
+   "feasible": true
+  },
+  {
+   "patient_id": 8067,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6315,
+   "feasible": true
+  },
+  {
+   "patient_id": 8117,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9984,
+   "feasible": true
+  },
+  {
+   "patient_id": 8165,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8866,
+   "feasible": true
+  },
+  {
+   "patient_id": 8199,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 8202,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 8210,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 8220,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8317,
+   "feasible": true
+  },
+  {
+   "patient_id": 8283,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8885,
+   "feasible": true
+  },
+  {
+   "patient_id": 8304,
+   "n_records": 9,
+   "n_windows": 36,
+   "separability": 0.9986,
+   "feasible": true
+  },
+  {
+   "patient_id": 8354,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8874,
+   "feasible": true
+  },
+  {
+   "patient_id": 8388,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 8464,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7775,
+   "feasible": true
+  },
+  {
+   "patient_id": 8518,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 8551,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 8576,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7741,
+   "feasible": true
+  },
+  {
+   "patient_id": 8577,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7768,
+   "feasible": true
+  },
+  {
+   "patient_id": 8604,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6982,
+   "feasible": true
+  },
+  {
+   "patient_id": 8697,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8881,
+   "feasible": true
+  },
+  {
+   "patient_id": 8703,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 8705,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 8746,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8871,
+   "feasible": true
+  },
+  {
+   "patient_id": 8755,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7773,
+   "feasible": true
+  },
+  {
+   "patient_id": 8758,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9981,
+   "feasible": true
+  },
+  {
+   "patient_id": 8810,
+   "n_records": 8,
+   "n_windows": 32,
+   "separability": 0.7552,
+   "feasible": true
+  },
+  {
+   "patient_id": 8908,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6637,
+   "feasible": true
+  },
+  {
+   "patient_id": 8950,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8868,
+   "feasible": true
+  },
+  {
+   "patient_id": 9001,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7482,
+   "feasible": true
+  },
+  {
+   "patient_id": 9048,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.3966,
+   "feasible": true
+  },
+  {
+   "patient_id": 9082,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.8652,
+   "feasible": true
+  },
+  {
+   "patient_id": 9106,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5542,
+   "feasible": true
+  },
+  {
+   "patient_id": 9171,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9987,
+   "feasible": true
+  },
+  {
+   "patient_id": 9206,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7754,
+   "feasible": true
+  },
+  {
+   "patient_id": 9215,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8874,
+   "feasible": true
+  },
+  {
+   "patient_id": 9223,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6645,
+   "feasible": true
+  },
+  {
+   "patient_id": 9246,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8874,
+   "feasible": true
+  },
+  {
+   "patient_id": 9254,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7755,
+   "feasible": true
+  },
+  {
+   "patient_id": 9258,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7764,
+   "feasible": true
+  },
+  {
+   "patient_id": 9286,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8886,
+   "feasible": true
+  },
+  {
+   "patient_id": 9300,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 9303,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 9310,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8879,
+   "feasible": true
+  },
+  {
+   "patient_id": 9389,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 9407,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 9499,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6645,
+   "feasible": true
+  },
+  {
+   "patient_id": 9509,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 9513,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 9518,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.9982,
+   "feasible": true
+  },
+  {
+   "patient_id": 9579,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7772,
+   "feasible": true
+  },
+  {
+   "patient_id": 9583,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 9642,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.887,
+   "feasible": true
+  },
+  {
+   "patient_id": 9657,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6639,
+   "feasible": true
+  },
+  {
+   "patient_id": 9665,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7762,
+   "feasible": true
+  },
+  {
+   "patient_id": 9696,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 9699,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5527,
+   "feasible": true
+  },
+  {
+   "patient_id": 9733,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 9740,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6822,
+   "feasible": true
+  },
+  {
+   "patient_id": 9751,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7762,
+   "feasible": true
+  },
+  {
+   "patient_id": 9770,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7775,
+   "feasible": true
+  },
+  {
+   "patient_id": 9825,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 9871,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6649,
+   "feasible": true
+  },
+  {
+   "patient_id": 9898,
+   "n_records": 10,
+   "n_windows": 40,
+   "separability": 0.8545,
+   "feasible": true
+  },
+  {
+   "patient_id": 9903,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7759,
+   "feasible": true
+  },
+  {
+   "patient_id": 9912,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 9918,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 9951,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7773,
+   "feasible": true
+  },
+  {
+   "patient_id": 9960,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7759,
+   "feasible": true
+  },
+  {
+   "patient_id": 10036,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9986,
+   "feasible": true
+  },
+  {
+   "patient_id": 10061,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8879,
+   "feasible": true
+  },
+  {
+   "patient_id": 10066,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 10099,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.9164,
+   "feasible": true
+  },
+  {
+   "patient_id": 10107,
+   "n_records": 9,
+   "n_windows": 36,
+   "separability": 0.9325,
+   "feasible": true
+  },
+  {
+   "patient_id": 10108,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6917,
+   "feasible": true
+  },
+  {
+   "patient_id": 10117,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8869,
+   "feasible": true
+  },
+  {
+   "patient_id": 10118,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 10124,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8875,
+   "feasible": true
+  },
+  {
+   "patient_id": 10134,
+   "n_records": 7,
+   "n_windows": 28,
+   "separability": 0.6652,
+   "feasible": true
+  },
+  {
+   "patient_id": 10139,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8874,
+   "feasible": true
+  },
+  {
+   "patient_id": 10152,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.388,
+   "feasible": true
+  },
+  {
+   "patient_id": 10165,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 10166,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 10206,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8879,
+   "feasible": true
+  },
+  {
+   "patient_id": 10222,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7475,
+   "feasible": true
+  },
+  {
+   "patient_id": 10232,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7773,
+   "feasible": true
+  },
+  {
+   "patient_id": 10257,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7763,
+   "feasible": true
+  },
+  {
+   "patient_id": 10288,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 10298,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 10312,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6652,
+   "feasible": true
+  },
+  {
+   "patient_id": 10325,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6369,
+   "feasible": true
+  },
+  {
+   "patient_id": 10327,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 10349,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8853,
+   "feasible": true
+  },
+  {
+   "patient_id": 10374,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7765,
+   "feasible": true
+  },
+  {
+   "patient_id": 10389,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6634,
+   "feasible": true
+  },
+  {
+   "patient_id": 10402,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7754,
+   "feasible": true
+  },
+  {
+   "patient_id": 10403,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 10415,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 10425,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6642,
+   "feasible": true
+  },
+  {
+   "patient_id": 10442,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9162,
+   "feasible": true
+  },
+  {
+   "patient_id": 10540,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 10556,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 10626,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6644,
+   "feasible": true
+  },
+  {
+   "patient_id": 10633,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8871,
+   "feasible": true
+  },
+  {
+   "patient_id": 10697,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 10748,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.448,
+   "feasible": true
+  },
+  {
+   "patient_id": 10750,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 10764,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6079,
+   "feasible": true
+  },
+  {
+   "patient_id": 10795,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4152,
+   "feasible": true
+  },
+  {
+   "patient_id": 10836,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.666,
+   "feasible": true
+  },
+  {
+   "patient_id": 10838,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6653,
+   "feasible": true
+  },
+  {
+   "patient_id": 10889,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6627,
+   "feasible": true
+  },
+  {
+   "patient_id": 10945,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.888,
+   "feasible": true
+  },
+  {
+   "patient_id": 10981,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 10998,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.998,
+   "feasible": true
+  },
+  {
+   "patient_id": 11078,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 11103,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7755,
+   "feasible": true
+  },
+  {
+   "patient_id": 11132,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 11182,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7769,
+   "feasible": true
+  },
+  {
+   "patient_id": 11203,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9154,
+   "feasible": true
+  },
+  {
+   "patient_id": 11245,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8879,
+   "feasible": true
+  },
+  {
+   "patient_id": 11293,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.888,
+   "feasible": true
+  },
+  {
+   "patient_id": 11306,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 11336,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8875,
+   "feasible": true
+  },
+  {
+   "patient_id": 11369,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 11372,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9967,
+   "feasible": true
+  },
+  {
+   "patient_id": 11387,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 11390,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 11404,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 11424,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 11429,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 11439,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8885,
+   "feasible": true
+  },
+  {
+   "patient_id": 11462,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8875,
+   "feasible": true
+  },
+  {
+   "patient_id": 11472,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 11499,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 11534,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6644,
+   "feasible": true
+  },
+  {
+   "patient_id": 11568,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8865,
+   "feasible": true
+  },
+  {
+   "patient_id": 11584,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.888,
+   "feasible": true
+  },
+  {
+   "patient_id": 11588,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.6076,
+   "feasible": true
+  },
+  {
+   "patient_id": 11645,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8865,
+   "feasible": true
+  },
+  {
+   "patient_id": 11653,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8869,
+   "feasible": true
+  },
+  {
+   "patient_id": 11666,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7774,
+   "feasible": true
+  },
+  {
+   "patient_id": 11684,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7764,
+   "feasible": true
+  },
+  {
+   "patient_id": 11698,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9986,
+   "feasible": true
+  },
+  {
+   "patient_id": 11727,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7763,
+   "feasible": true
+  },
+  {
+   "patient_id": 11745,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 11747,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 11783,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8883,
+   "feasible": true
+  },
+  {
+   "patient_id": 11857,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 11881,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 11885,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8886,
+   "feasible": true
+  },
+  {
+   "patient_id": 11892,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 11899,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7767,
+   "feasible": true
+  },
+  {
+   "patient_id": 11927,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7772,
+   "feasible": true
+  },
+  {
+   "patient_id": 11943,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 11945,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.931,
+   "feasible": true
+  },
+  {
+   "patient_id": 11965,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 1.0,
+   "feasible": true
+  },
+  {
+   "patient_id": 12084,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5551,
+   "feasible": true
+  },
+  {
+   "patient_id": 12086,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 12160,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7753,
+   "feasible": true
+  },
+  {
+   "patient_id": 12204,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6926,
+   "feasible": true
+  },
+  {
+   "patient_id": 12237,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.6653,
+   "feasible": true
+  },
+  {
+   "patient_id": 12255,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7755,
+   "feasible": true
+  },
+  {
+   "patient_id": 12262,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7759,
+   "feasible": true
+  },
+  {
+   "patient_id": 12272,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 12385,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 12395,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7767,
+   "feasible": true
+  },
+  {
+   "patient_id": 12403,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 12439,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 12442,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.5543,
+   "feasible": true
+  },
+  {
+   "patient_id": 12444,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8318,
+   "feasible": true
+  },
+  {
+   "patient_id": 12488,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 12493,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8875,
+   "feasible": true
+  },
+  {
+   "patient_id": 12503,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7753,
+   "feasible": true
+  },
+  {
+   "patient_id": 12540,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 12571,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7764,
+   "feasible": true
+  },
+  {
+   "patient_id": 12595,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 12632,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 12655,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.7775,
+   "feasible": true
+  },
+  {
+   "patient_id": 12684,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.8884,
+   "feasible": true
+  },
+  {
+   "patient_id": 12711,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 12714,
+   "n_records": 3,
+   "n_windows": 12,
+   "separability": 0.9985,
+   "feasible": true
+  },
+  {
+   "patient_id": 12729,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.887,
+   "feasible": true
+  },
+  {
+   "patient_id": 12743,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.9327,
+   "feasible": true
+  },
+  {
+   "patient_id": 13067,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6926,
+   "feasible": true
+  },
+  {
+   "patient_id": 13086,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 13112,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8315,
+   "feasible": true
+  },
+  {
+   "patient_id": 13133,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4687,
+   "feasible": true
+  },
+  {
+   "patient_id": 13145,
+   "n_records": 8,
+   "n_windows": 32,
+   "separability": 0.9313,
+   "feasible": true
+  },
+  {
+   "patient_id": 13191,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7213,
+   "feasible": true
+  },
+  {
+   "patient_id": 13203,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8878,
+   "feasible": true
+  },
+  {
+   "patient_id": 13228,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6926,
+   "feasible": true
+  },
+  {
+   "patient_id": 13496,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 13538,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7206,
+   "feasible": true
+  },
+  {
+   "patient_id": 13619,
+   "n_records": 8,
+   "n_windows": 32,
+   "separability": 0.6972,
+   "feasible": true
+  },
+  {
+   "patient_id": 13632,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8311,
+   "feasible": true
+  },
+  {
+   "patient_id": 13669,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 13694,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8041,
+   "feasible": true
+  },
+  {
+   "patient_id": 13857,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.6326,
+   "feasible": true
+  },
+  {
+   "patient_id": 13871,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7981,
+   "feasible": true
+  },
+  {
+   "patient_id": 13932,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8881,
+   "feasible": true
+  },
+  {
+   "patient_id": 13998,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.8652,
+   "feasible": true
+  },
+  {
+   "patient_id": 14022,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 14188,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 14299,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.916,
+   "feasible": true
+  },
+  {
+   "patient_id": 14330,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.888,
+   "feasible": true
+  },
+  {
+   "patient_id": 14353,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.7977,
+   "feasible": true
+  },
+  {
+   "patient_id": 14370,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 14450,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 14458,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7768,
+   "feasible": true
+  },
+  {
+   "patient_id": 14476,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 14717,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6647,
+   "feasible": true
+  },
+  {
+   "patient_id": 14797,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 14903,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 14926,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8313,
+   "feasible": true
+  },
+  {
+   "patient_id": 14960,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8315,
+   "feasible": true
+  },
+  {
+   "patient_id": 14981,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4984,
+   "feasible": true
+  },
+  {
+   "patient_id": 15222,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8876,
+   "feasible": true
+  },
+  {
+   "patient_id": 15223,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8874,
+   "feasible": true
+  },
+  {
+   "patient_id": 15244,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 15356,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6312,
+   "feasible": true
+  },
+  {
+   "patient_id": 15582,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 15622,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.715,
+   "feasible": true
+  },
+  {
+   "patient_id": 15654,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 15715,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6145,
+   "feasible": true
+  },
+  {
+   "patient_id": 15752,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 15765,
+   "n_records": 8,
+   "n_windows": 32,
+   "separability": 0.8192,
+   "feasible": true
+  },
+  {
+   "patient_id": 15825,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.9158,
+   "feasible": true
+  },
+  {
+   "patient_id": 15838,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 15971,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.5315,
+   "feasible": true
+  },
+  {
+   "patient_id": 16001,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.4472,
+   "feasible": true
+  },
+  {
+   "patient_id": 16217,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6652,
+   "feasible": true
+  },
+  {
+   "patient_id": 16221,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4966,
+   "feasible": true
+  },
+  {
+   "patient_id": 16253,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.3869,
+   "feasible": true
+  },
+  {
+   "patient_id": 16258,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4692,
+   "feasible": true
+  },
+  {
+   "patient_id": 16502,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.2301,
+   "feasible": true
+  },
+  {
+   "patient_id": 16684,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8881,
+   "feasible": true
+  },
+  {
+   "patient_id": 16747,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.496,
+   "feasible": true
+  },
+  {
+   "patient_id": 16765,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 16786,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6939,
+   "feasible": true
+  },
+  {
+   "patient_id": 16807,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6644,
+   "feasible": true
+  },
+  {
+   "patient_id": 16973,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8869,
+   "feasible": true
+  },
+  {
+   "patient_id": 17013,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6081,
+   "feasible": true
+  },
+  {
+   "patient_id": 17046,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.6147,
+   "feasible": true
+  },
+  {
+   "patient_id": 17065,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9984,
+   "feasible": true
+  },
+  {
+   "patient_id": 17087,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.932,
+   "feasible": true
+  },
+  {
+   "patient_id": 17114,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7991,
+   "feasible": true
+  },
+  {
+   "patient_id": 17263,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 17285,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9982,
+   "feasible": true
+  },
+  {
+   "patient_id": 17305,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 17331,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6933,
+   "feasible": true
+  },
+  {
+   "patient_id": 17372,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8042,
+   "feasible": true
+  },
+  {
+   "patient_id": 17470,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8652,
+   "feasible": true
+  },
+  {
+   "patient_id": 17515,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9162,
+   "feasible": true
+  },
+  {
+   "patient_id": 17538,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 17542,
+   "n_records": 9,
+   "n_windows": 36,
+   "separability": 0.8772,
+   "feasible": true
+  },
+  {
+   "patient_id": 17558,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8886,
+   "feasible": true
+  },
+  {
+   "patient_id": 17632,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 17658,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 17805,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7193,
+   "feasible": true
+  },
+  {
+   "patient_id": 17813,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 17901,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9989,
+   "feasible": true
+  },
+  {
+   "patient_id": 17972,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8881,
+   "feasible": true
+  },
+  {
+   "patient_id": 17984,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.75,
+   "feasible": true
+  },
+  {
+   "patient_id": 18011,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9991,
+   "feasible": true
+  },
+  {
+   "patient_id": 18118,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 18158,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.7773,
+   "feasible": true
+  },
+  {
+   "patient_id": 18341,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 18343,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5821,
+   "feasible": true
+  },
+  {
+   "patient_id": 18414,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6084,
+   "feasible": true
+  },
+  {
+   "patient_id": 18530,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5818,
+   "feasible": true
+  },
+  {
+   "patient_id": 18551,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 18603,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.8474,
+   "feasible": true
+  },
+  {
+   "patient_id": 18608,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.7198,
+   "feasible": true
+  },
+  {
+   "patient_id": 18610,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 18644,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6658,
+   "feasible": true
+  },
+  {
+   "patient_id": 18675,
+   "n_records": 7,
+   "n_windows": 28,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 18837,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.748,
+   "feasible": true
+  },
+  {
+   "patient_id": 18937,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 18943,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.9155,
+   "feasible": true
+  },
+  {
+   "patient_id": 18958,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.4718,
+   "feasible": true
+  },
+  {
+   "patient_id": 18963,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5546,
+   "feasible": true
+  },
+  {
+   "patient_id": 19231,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9992,
+   "feasible": true
+  },
+  {
+   "patient_id": 19299,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9145,
+   "feasible": true
+  },
+  {
+   "patient_id": 19318,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 19348,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.916,
+   "feasible": true
+  },
+  {
+   "patient_id": 19462,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8883,
+   "feasible": true
+  },
+  {
+   "patient_id": 19605,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 19649,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5529,
+   "feasible": true
+  },
+  {
+   "patient_id": 19809,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.914,
+   "feasible": true
+  },
+  {
+   "patient_id": 20105,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.7985,
+   "feasible": true
+  },
+  {
+   "patient_id": 20182,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.6308,
+   "feasible": true
+  },
+  {
+   "patient_id": 20250,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9987,
+   "feasible": true
+  },
+  {
+   "patient_id": 20318,
+   "n_records": 7,
+   "n_windows": 28,
+   "separability": 0.5955,
+   "feasible": true
+  },
+  {
+   "patient_id": 20329,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.8321,
+   "feasible": true
+  },
+  {
+   "patient_id": 20459,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9996,
+   "feasible": true
+  },
+  {
+   "patient_id": 20537,
+   "n_records": 6,
+   "n_windows": 24,
+   "separability": 0.9317,
+   "feasible": true
+  },
+  {
+   "patient_id": 20613,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.719,
+   "feasible": true
+  },
+  {
+   "patient_id": 20645,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7485,
+   "feasible": true
+  },
+  {
+   "patient_id": 20655,
+   "n_records": 7,
+   "n_windows": 28,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 20656,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9999,
+   "feasible": true
+  },
+  {
+   "patient_id": 20679,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5534,
+   "feasible": true
+  },
+  {
+   "patient_id": 20726,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.999,
+   "feasible": true
+  },
+  {
+   "patient_id": 20956,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7147,
+   "feasible": true
+  },
+  {
+   "patient_id": 20990,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9994,
+   "feasible": true
+  },
+  {
+   "patient_id": 21049,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.5813,
+   "feasible": true
+  },
+  {
+   "patient_id": 21162,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.6653,
+   "feasible": true
+  },
+  {
+   "patient_id": 21218,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.3962,
+   "feasible": true
+  },
+  {
+   "patient_id": 21392,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9995,
+   "feasible": true
+  },
+  {
+   "patient_id": 21479,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.777,
+   "feasible": true
+  },
+  {
+   "patient_id": 21481,
+   "n_records": 5,
+   "n_windows": 20,
+   "separability": 0.7476,
+   "feasible": true
+  },
+  {
+   "patient_id": 21557,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.9987,
+   "feasible": true
+  },
+  {
+   "patient_id": 21595,
+   "n_records": 2,
+   "n_windows": 8,
+   "separability": 0.9997,
+   "feasible": true
+  },
+  {
+   "patient_id": 21602,
+   "n_records": 7,
+   "n_windows": 28,
+   "separability": 0.8652,
+   "feasible": true
+  },
+  {
+   "patient_id": 21717,
+   "n_records": 4,
+   "n_windows": 16,
+   "separability": 0.8866,
+   "feasible": true
+  }
+ ],
+ "seconds": 1511.5
+}

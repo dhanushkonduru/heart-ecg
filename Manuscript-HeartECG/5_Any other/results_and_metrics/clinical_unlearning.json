@@ -1,0 +1,214 @@
+{
+  "exp11_site_decodability": {
+    "deployed": {
+      "macro_balanced_accuracy": 0.4901,
+      "chance": 0.25,
+      "lift": 0.2401,
+      "per_owner_auc": {
+        "Site EU-1": 0.8712,
+        "Site US-1": 0.7699,
+        "Site CN-1": 0.7275,
+        "Site CN-2": 0.6946
+      },
+      "n_train_windows": 4480,
+      "n_test_windows": 1920,
+      "seconds": 3.22
+    },
+    "untrained_floor": {
+      "macro_balanced_accuracy": 0.3536,
+      "chance": 0.25,
+      "lift": 0.1036,
+      "per_owner_auc": {
+        "Site EU-1": 0.6757,
+        "Site US-1": 0.6516,
+        "Site CN-1": 0.6338,
+        "Site CN-2": 0.5578
+      },
+      "n_train_windows": 4480,
+      "n_test_windows": 1920,
+      "seconds": 1.08
+    },
+    "after_removal": {
+      "macro_balanced_accuracy": 0.4896,
+      "chance": 0.25,
+      "lift": 0.2396,
+      "per_owner_auc": {
+        "Site EU-1": 0.8548,
+        "Site US-1": 0.7459,
+        "Site CN-1": 0.73,
+        "Site CN-2": 0.6974
+      },
+      "n_train_windows": 4480,
+      "n_test_windows": 1920,
+      "seconds": 2.47
+    },
+    "withdrawn_owner": "Site US-1",
+    "learned_component": 0.1365,
+    "withdrawn_auc_before": 0.7699,
+    "withdrawn_auc_after": 0.7459
+  },
+  "exp12_lead_plausibility": {
+    "n_examined": 63,
+    "n_plausible": 56,
+    "n_implausible": 7,
+    "plausible_fraction": 0.8889,
+    "per_code": {
+      "LAD": {
+        "examined": 40,
+        "plausible": 36,
+        "fraction": 0.9
+      },
+      "RBBB": {
+        "examined": 12,
+        "plausible": 11,
+        "fraction": 0.9167
+      },
+      "LBBB": {
+        "examined": 4,
+        "plausible": 2,
+        "fraction": 0.5
+      },
+      "LAnFB": {
+        "examined": 6,
+        "plausible": 6,
+        "fraction": 1.0
+      },
+      "RAD": {
+        "examined": 1,
+        "plausible": 1,
+        "fraction": 1.0
+      }
+    },
+    "examples": [
+      {
+        "entity_id": 2000906,
+        "code": "LAD",
+        "p": 0.5991,
+        "top_leads": [
+          "V4",
+          "V1"
+        ],
+        "expected": [
+          "I",
+          "II",
+          "III",
+          "aVF",
+          "aVL"
+        ]
+      },
+      {
+        "entity_id": 1001083,
+        "code": "RBBB",
+        "p": 0.5053,
+        "top_leads": [
+          "V5",
+          "V4"
+        ],
+        "expected": [
+          "I",
+          "V1",
+          "V2",
+          "V6"
+        ]
+      },
+      {
+        "entity_id": 1001344,
+        "code": "LAD",
+        "p": 0.646,
+        "top_leads": [
+          "V1",
+          "V3"
+        ],
+        "expected": [
+          "I",
+          "II",
+          "III",
+          "aVF",
+          "aVL"
+        ]
+      },
+      {
+        "entity_id": 1001033,
+        "code": "LAD",
+        "p": 0.8407,
+        "top_leads": [
+          "aVR",
+          "V1"
+        ],
+        "expected": [
+          "I",
+          "II",
+          "III",
+          "aVF",
+          "aVL"
+        ]
+      },
+      {
+        "entity_id": 3001259,
+        "code": "LBBB",
+        "p": 0.7913,
+        "top_leads": [
+          "II",
+          "V4"
+        ],
+        "expected": [
+          "I",
+          "V1",
+          "V2",
+          "V5",
+          "V6",
+          "aVL"
+        ]
+      },
+      {
+        "entity_id": 3001259,
+        "code": "LAD",
+        "p": 0.6946,
+        "top_leads": [
+          "aVR",
+          "V1"
+        ],
+        "expected": [
+          "I",
+          "II",
+          "III",
+          "aVF",
+          "aVL"
+        ]
+      },
+      {
+        "entity_id": 1000325,
+        "code": "LBBB",
+        "p": 0.5353,
+        "top_leads": [
+          "II",
+          "V4"
+        ],
+        "expected": [
+          "I",
+          "V1",
+          "V2",
+          "V5",
+          "V6",
+          "aVL"
+        ]
+      }
+    ],
+    "seconds": 6.71
+  },
+  "exp13_scoped_correction": {
+    "entity_id": 2000906,
+    "diagnosis": "LAD",
+    "reason": "attribution fell outside the leads this finding is visible in",
+    "error_before": 0.4315,
+    "error_after": 3.5697,
+    "probability_before": 0.5247,
+    "probability_after": 0.0318,
+    "retain_before": 2.8109,
+    "retain_after": 2.7481,
+    "rolled_back": true,
+    "windows": 4,
+    "seconds": 1.18
+  },
+  "total_seconds": 49.2
+}
