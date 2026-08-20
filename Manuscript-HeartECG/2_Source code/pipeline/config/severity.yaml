@@ -1,0 +1,43 @@
+# Severity status — the thresholds and the code list behind the console badge.
+#
+# This file exists so the acceptance boundaries and the high-risk diagnosis
+# set can be edited without touching logic. `service/status.py` reads it and
+# contains no literal of its own.
+#
+# CLINICAL SIGN-OFF REQUIRED. The `high_risk_codes` set below is a starting
+# list assembled from the challenge taxonomy on general cardiological grounds
+# — rhythms and morphologies that are usually escalated rather than filed.
+# It has not been reviewed by a clinician. Which findings a given service
+# escalates is a clinical policy decision and belongs to that service, so
+# treat this as a placeholder to be replaced, not a recommendation.
+
+# Abbreviations are those of data/dx_mapping_scored.csv, which is the
+# challenge's own scored-diagnosis list and the vocabulary the model emits.
+high_risk_codes:
+  - AF        # atrial fibrillation
+  - AFL       # atrial flutter
+  - LBBB      # left bundle branch block
+  - CLBBB     # complete left bundle branch block
+  - CRBBB     # complete right bundle branch block
+  - PVC       # premature ventricular contractions
+  - Brady     # bradycardia
+  - LQT       # prolonged qt interval
+  - QAb       # abnormal q wave
+  - TInv      # t wave inversion
+
+diagnosis:
+  # p at or above which a high-risk top call is CRITICAL, and at or above
+  # which a non-high-risk call with nothing outstanding is GOOD.
+  high_confidence: 0.85
+  # A diagnosis the clinician rejected that the model still asserts at or
+  # above this p is a model/human disagreement, and CRITICAL.
+  override_conflict: 0.5
+  # Inclusive band that counts as an ambiguous call.
+  ambiguous_low: 0.35
+  ambiguous_high: 0.65
+
+erasure:
+  # Fraction of the withdrawn owner's learned information gain still present
+  # after removal: gain_after / gain_before.
+  partial_forget: 0.5     # above this, less than half the influence went
+  deep_forget: 0.1        # at or below this, and MIA passed, the forget is clean

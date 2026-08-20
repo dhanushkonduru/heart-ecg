@@ -1,0 +1,46 @@
+# Where a finding should be visible, by lead.
+#
+# CLINICAL SIGN-OFF REQUIRED, on the same terms as config/severity.yaml. The
+# sets below are drawn from standard electrocardiographic localisation and
+# have not been reviewed by a cardiologist. They exist so that the audit in
+# verify/shortcut.py can be argued with and corrected, rather than being
+# buried in program logic.
+#
+# Only findings whose localisation is unambiguous appear here. Rhythm
+# diagnoses (AF, AFL, SB, STach, SA, PAC, PVC, Brady) are deliberately absent:
+# a rhythm is a property of the whole trace, so "which lead should carry the
+# evidence" has no single defensible answer and an audit that invented one
+# would manufacture failures. Diffuse repolarisation findings (TAb, TInv, QAb,
+# LQT, LQRSV, NSIVCB) are absent for the same reason, since their territory
+# depends on the affected region rather than on the diagnosis label.
+#
+# Lead names match adapters/ecg.py active_channels.
+
+expected_leads:
+
+  # Right bundle branch block: terminal delay written into the right
+  # precordial leads, with a slurred S wave laterally.
+  # CRBBB and CLBBB are absent because the challenge scores them as the same
+  # diagnosis as RBBB and LBBB respectively, so they never appear as separate
+  # classes in the 26-class output and an entry for them could never fire.
+  RBBB:   [V1, V2, I, V6]
+  IRBBB:  [V1, V2]
+
+  # Left bundle branch block: broad monophasic R laterally, deep S right.
+  LBBB:   [V1, V2, V5, V6, I, aVL]
+
+  # Axis is computed from the frontal plane, so the limb leads carry it.
+  LAD:    [I, II, III, aVF, aVL]
+  RAD:    [I, II, III, aVF]
+  LAnFB:  [I, aVL, II, III, aVF]
+
+  # R wave progression is a precordial phenomenon by definition.
+  PRWP:   [V1, V2, V3, V4]
+
+# Ranking depth: a call passes when any of its top-k strongest leads by
+# absolute attribution falls in the expected set.
+top_k: 2
+
+# Only calls at or above this probability are audited. Below it the model is
+# not asserting the finding, so its evidence is not yet a claim worth checking.
+confidence_threshold: 0.5

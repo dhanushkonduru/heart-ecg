@@ -1,0 +1,879 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>heart-forget — live console</title>
+<style>
+:root{--navy:#16324F;--blue:#1F5F8B;--accent:#B3541E;--green:#1E6B45;
+--gray:#5A6B7B;--rule:#C8D6E2;--light:#F2F6FA;--paper:#FDEFEF;
+--grid:#F3C9C9;--grid2:#E8A9A9;--trace:#1A1A1A}
+*{box-sizing:border-box}
+body{font:13.5px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+margin:0;padding:0;color:#1a1a1a;background:#fff}
+header{background:var(--navy);color:#fff;padding:14px 22px;
+display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:17px;letter-spacing:.2px}
+header .sub{color:#A9C2D8;font-size:12.5px}
+.pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#24486C;border-radius:11px;padding:3px 11px;font-size:11.5px;
+color:#D6E5F2;white-space:nowrap}
+.pill b{color:#fff}
+.pill.warn{background:#6B3A18;color:#F4D9C6}
+.pill.ok{background:#1E6B45;color:#D6F0E2}
+main{max-width:1360px;margin:0 auto;padding:18px 22px 60px}
+.grid{display:grid;grid-template-columns:250px 1fr 300px;gap:18px;
+align-items:start}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}}
+section{border:1px solid var(--rule);border-radius:7px;margin-bottom:16px;
+background:#fff;overflow:hidden}
+h2{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.09em;
+color:var(--navy);background:var(--light);padding:8px 12px;
+border-bottom:1px solid var(--rule);font-weight:700}
+.body{padding:11px 12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;color:var(--gray);font-weight:600;font-size:11px;
+text-transform:uppercase;letter-spacing:.05em;padding:5px 7px;
+border-bottom:1px solid var(--rule)}
+td{padding:5px 7px;border-bottom:1px solid #EDF2F7}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.good{color:var(--green);font-weight:600}
+.bad{color:var(--accent);font-weight:600}
+.dim{color:var(--gray)}
+button{font:inherit;border:1px solid var(--blue);background:var(--blue);
+color:#fff;border-radius:5px;padding:6px 13px;cursor:pointer}
+button:hover{background:#194E73}
+button.ghost{background:#fff;color:var(--blue)}
+button.ghost:hover{background:var(--light)}
+button:disabled{opacity:.5;cursor:default}
+select{font:inherit;padding:5px 7px;border:1px solid var(--rule);
+border-radius:5px;background:#fff;width:100%}
+label{display:block;font-size:11px;text-transform:uppercase;
+letter-spacing:.05em;color:var(--gray);margin:9px 0 3px;font-weight:600}
+.owner{cursor:pointer;padding:7px 9px;border-radius:5px;margin-bottom:4px;
+border:1px solid transparent}
+.owner:hover{background:var(--light)}
+.owner.sel{background:#E4EEF6;border-color:var(--blue)}
+.owner .nm{font-weight:600}
+.owner .meta{font-size:11.5px;color:var(--gray)}
+.owner.gone{opacity:.45;text-decoration:line-through}
+.recs{display:flex;flex-wrap:wrap;gap:4px;max-height:132px;overflow-y:auto}
+.rec{font-size:11px;padding:2px 7px;border:1px solid var(--rule);
+border-radius:4px;cursor:pointer;font-variant-numeric:tabular-nums}
+.rec:hover{border-color:var(--blue)}
+.rec.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* ---- the 12-lead viewer ---- */
+#ecg{background:var(--paper);padding:8px 6px}
+.leadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+@media(max-width:760px){.leadgrid{grid-template-columns:repeat(2,1fr)}}
+.lead{position:relative}
+.lead svg{display:block;width:100%;height:74px}
+.lead .lbl{position:absolute;top:3px;left:6px;font-size:10.5px;font-weight:700;
+color:var(--navy);background:rgba(253,239,239,.82);padding:0 3px;border-radius:2px}
+.lead .inf{position:absolute;top:3px;right:6px;font-size:10px;
+font-variant-numeric:tabular-nums;padding:0 3px;border-radius:2px}
+/* Severity badge. One component, two placements. The palette is the
+   status spec's own, deliberately outside the console's navy/orange scheme —
+   these four colours mean severity and nothing else on the page, and reusing
+   --accent would make a BAD badge indistinguishable from a negative lead
+   attribution bar, which is a different quantity entirely. */
+.sev{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.sev.left{align-items:flex-start}
+.sev-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;
+padding:3px 10px;font-size:12px;letter-spacing:.05em;font-weight:700;
+line-height:1.45;text-transform:uppercase;white-space:nowrap}
+.sev-pill svg{width:13px;height:13px;flex:none}
+.sev-critical{background:#dc2626;color:#fff}
+.sev-bad{background:#f97316;color:#fff}
+.sev-ok{background:#eab308;color:#1F2937}
+.sev-good{background:#16a34a;color:#fff}
+.sev-action{color:#6B7280;font-size:11.5px;line-height:1.4;max-width:38ch;
+text-align:right}
+.sev.left .sev-action{text-align:left}
+.sevrow{display:flex;justify-content:space-between;align-items:flex-start;
+gap:10px;margin-top:7px}
+.sevrow .dim{font-size:11.5px}
+.note{border-left:3px solid var(--accent);background:#FBEADF;padding:9px 12px;
+border-radius:0 5px 5px 0;font-size:12.5px;margin:10px 0}
+.note.ok{border-left-color:var(--green);background:#E3F1E9}
+.note.info{border-left-color:var(--blue);background:#E4EEF6}
+pre{background:var(--light);border:1px solid var(--rule);border-radius:5px;
+padding:10px;font:11.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+overflow-x:auto;margin:9px 0 0}
+.bar{height:7px;background:#E4EEF6;border-radius:4px;overflow:hidden;
+margin-top:2px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.neg{background:var(--accent)}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--rule);
+border-top-color:var(--blue);border-radius:50%;animation:s .7s linear infinite;
+vertical-align:-1px}
+@keyframes s{to{transform:rotate(360deg)}}
+.steps{font-size:12px;margin:0;padding-left:17px}
+.steps li{margin:3px 0;color:var(--gray)}
+.steps li.done{color:var(--green)}
+.steps li.fail{color:var(--accent);font-weight:600}
+.steps li.now{color:var(--navy);font-weight:600}
+.ta{position:relative}
+.ta div{padding:5px 8px;border:1px solid var(--rule);border-top:none;
+cursor:pointer;font-size:12px;background:#fff}
+.ta div:hover{background:var(--light)}
+.leadpick{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.leadpick span{font-size:11px;padding:2px 8px;border:1px solid var(--rule);
+border-radius:4px;cursor:pointer}
+.leadpick span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rev{border:1px solid var(--rule);border-radius:6px;padding:9px 11px;
+margin-bottom:7px}
+.rev.confirmed{border-color:var(--green);background:#F2FAF6}
+.rev.rejected{border-color:var(--accent);background:#FDF4EE}
+.rev .snt{font-size:12.5px;margin-bottom:6px}
+.rev .p{float:right;font-variant-numeric:tabular-nums;font-weight:700;
+margin-left:10px}
+.rev .acts{display:flex;gap:6px;align-items:center}
+.rev button{padding:3px 10px;font-size:12px}
+.stage{background:#FBEADF;border-left:3px solid var(--accent);
+padding:7px 9px;margin-top:7px;border-radius:0 4px 4px 0;font-size:12px}
+.alert{background:#FBEADF;border-left:3px solid var(--accent);
+padding:6px 9px;margin-top:7px;border-radius:0 4px 4px 0;font-size:11.5px}
+</style>
+
+<header>
+  <h1>heart-forget</h1>
+  <span class="sub">verification-gated selective unlearning · 12-lead diagnostic ECG</span>
+  <div class="pills" id="pills"><span class="pill">connecting…</span></div>
+</header>
+
+<main>
+<div class="grid">
+
+  <!-- ------------------------------------------------ left -->
+  <div>
+    <section>
+      <h2>Knowledge repository</h2>
+      <div class="body" id="owners"><span class="spin"></span></div>
+    </section>
+    <section>
+      <h2>Search</h2>
+      <div class="body">
+        <input id="q" placeholder="EU1-000042-01, patient, or id"
+          style="width:100%;padding:6px 8px;border:1px solid var(--rule);
+                 border-radius:5px;font:inherit" autocomplete="off">
+        <div id="ta" class="ta"></div>
+        <label>Site</label>
+        <select id="fSite"><option value="">any</option></select>
+        <label>Diagnosis</label>
+        <select id="fDx"><option value="">any</option></select>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:9px">
+          <button class="ghost" id="pPrev">‹</button>
+          <span class="dim" id="pInfo" style="flex:1;text-align:center;
+            font-size:11.5px">—</span>
+          <button class="ghost" id="pNext">›</button>
+        </div>
+        <div class="recs" id="recs" style="margin-top:9px">
+          <span class="dim">loading…</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ------------------------------------------------ centre -->
+  <div>
+    <section>
+      <h2>12-lead recording <span id="ecgid" class="dim"></span>
+        <span style="float:right;text-transform:none;letter-spacing:0;
+          font-weight:400"><label style="display:inline;margin:0">
+          <input type="checkbox" id="scroll" checked> scrolling</label></span></h2>
+      <div id="ecg">
+        <div class="leadgrid" id="leads"></div>
+      </div>
+      <div class="body" style="border-top:1px solid var(--rule)">
+        <div id="prov" class="dim">select a recording</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Clinician review <span id="revid" class="dim"></span></h2>
+      <div class="body">
+        <div style="display:flex;gap:9px;align-items:end;margin-bottom:10px">
+          <div style="flex:1"><label>Reviewing clinician</label>
+            <input id="clin" value="dr.konduru" style="width:100%;padding:5px 7px;
+              border:1px solid var(--rule);border-radius:5px;font:inherit"></div>
+          <span class="dim" style="font-size:11.5px">Assistant text is a
+            presentation layer over the model's own output — the raw p sits
+            beside every sentence.</span>
+        </div>
+        <div id="review"><span class="dim">select a recording</span></div>
+
+        <div style="border-top:1px solid var(--rule);margin-top:12px;
+          padding-top:11px">
+          <b style="font-size:12.5px">Add a finding the model missed</b>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;
+            margin-top:7px">
+            <div><label>Diagnosis (taxonomy)</label>
+              <select id="aDx"><option value="">— none —</option></select></div>
+            <div><label>Or free-text note</label>
+              <input id="aFree" placeholder="observation" style="width:100%;
+                padding:5px 7px;border:1px solid var(--rule);
+                border-radius:5px;font:inherit"></div>
+          </div>
+          <label>Supporting leads — required for a coded finding</label>
+          <div id="aLeads" class="leadpick"></div>
+          <div style="display:flex;gap:9px;margin-top:9px;align-items:center">
+            <button id="bAdd">Queue addendum</button>
+            <span class="dim" id="aOut" style="font-size:11.5px"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Live ingestion — provenance stamped on arrival</h2>
+      <div class="body">
+        <div style="display:flex;gap:9px;align-items:center;margin-bottom:9px">
+          <button id="bPlay">Start feed</button>
+          <button class="ghost" id="bTick">Step once</button>
+          <button class="ghost" id="bSimReset">Reset</button>
+          <span class="dim" id="clock" style="margin-left:auto">clock 0</span>
+        </div>
+        <div id="sites"></div>
+        <table style="margin-top:10px"><thead><tr><th>t</th><th>record</th>
+          <th>owner</th><th>stamped</th><th>diagnosis</th>
+          <th class=n>p</th></tr></thead><tbody id="feed">
+          <tr><td colspan="6" class="dim">no arrivals yet — start the feed</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Erasure request</h2>
+      <div class="body">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:9px;align-items:end">
+          <div><label>Withdrawing owner</label><select id="eOwner"></select></div>
+          <div><label>Procedure</label><select id="eMethod">
+            <option value="npo">NPO</option>
+            <option value="gradient_difference">Gradient difference</option>
+            <option value="gradient_ascent">Gradient ascent</option>
+          </select></div>
+          <button class="ghost" id="bDry">Dry run</button>
+          <button id="bRun">Execute</button>
+        </div>
+        <ol class="steps" id="steps" style="margin-top:11px">
+          <li>resolve scope by indexed lookup</li>
+          <li>check separability — is this even possible?</li>
+          <li>remove influence without retraining</li>
+          <li>attack the result — relearning + membership inference</li>
+          <li>gate decides against the tier standard</li>
+        </ol>
+        <div id="eSev"></div>
+        <div id="eOut"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ------------------------------------------------ right -->
+  <div>
+    <section>
+      <h2>Diagnosis</h2>
+      <div class="body" id="pred"><span class="dim">select a recording</span></div>
+    </section>
+    <section>
+      <h2>Lead attribution</h2>
+      <div class="body" id="attr"><span class="dim">—</span></div>
+    </section>
+    <section>
+      <h2>Owner influence</h2>
+      <div class="body" id="oinf"><button class="ghost" id="bInf">Measure</button></div>
+    </section>
+  </div>
+
+</div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = async (p, o) => {
+  const r = await fetch(p, o);
+  if (!r.ok) throw new Error((await r.json().catch(()=>({}))).detail || r.statusText);
+  return r.json();
+};
+let SEL = null, OWNER = null, STATE = null, REVSTATS = {};
+const DX_CODES = ['AF','AFL','BBB','Brady','LBBB','RBBB','IAVB','IRBBB','LAD',
+  'LAnFB','LQRSV','NSIVCB','NSR','PAC','PR','PRWP','PVC','LPR','LQT','QAb',
+  'RAD','SA','SB','STach','TAb','TInv'];
+
+// ---------------------------------------------------------- header
+async function refresh() {
+  STATE = await api('/api');
+  let rs = {};
+  try { rs = await api('/review/stats'); } catch (e) {}
+  REVSTATS = rs;
+  $('#pills').innerHTML =
+    `<span class="pill"><b>${STATE.recordings.toLocaleString()}</b> recordings</span>` +
+    `<span class="pill"><b>${STATE.knowledge_objects.toLocaleString()}</b> stamped objects</span>` +
+    `<span class="pill"><b>${STATE.leads}</b> leads · <b>${STATE.diagnoses}</b> diagnoses</span>` +
+    `<span class="pill ${STATE.model_loaded?'ok':'warn'}">${STATE.model_loaded?'model in service':'no model'}</span>` +
+    (STATE.erased_groups.length
+      ? `<span class="pill warn">erased: ${STATE.erased_groups.join(', ')}</span>` : '') +
+    // Queue depths sit beside the model state so accumulating feedback is
+    // visible rather than silently piling up in a table nobody opens.
+    `<span class="pill">verified <b>${rs.verified_correct ?? 0}</b></span>` +
+    `<span class="pill ${rs.unlearn_queue?'warn':''}">unlearn queue
+      <b>${rs.unlearn_queue ?? 0}</b></span>` +
+    `<span class="pill ${rs.addendum_queue?'warn':''}">addenda
+      <b>${rs.addendum_queue ?? 0}</b></span>`;
+  drawOwners();
+}
+
+function drawOwners() {
+  const gone = STATE.erased_groups;
+  const alerts = Object.fromEntries(
+    (REVSTATS.group_alerts || []).map(a => [a.unlearning_group, a]));
+  $('#owners').innerHTML = STATE.owners.map(o => {
+    const dead = gone.includes(o.unlearning_group);
+    const al = alerts[o.unlearning_group];
+    // Threshold crossed -> flag the group for batch re-verification. An
+    // alert for a human, never an automatic group-level unlearn.
+    const flag = al && al.alert
+      ? `<div class="alert"><b>Re-verification due.</b>
+         ${(al.reject_rate*100).toFixed(1)}% rejected over the last
+         ${al.reviewed} reviews, above the
+         ${(REVSTATS.threshold*100).toFixed(0)}% threshold.</div>` : '';
+    return `<div class="owner ${OWNER===o.owner?'sel':''} ${dead?'gone':''}" data-o="${o.owner}">
+      <div class="nm">${o.owner}</div>
+      <div class="meta">${o.unlearning_group} · ${o.sensitivity} · ${(o.assets||o.readings).toLocaleString()} records</div>
+      ${flag}
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.owner').forEach(el =>
+    el.onclick = () => pickOwner(el.dataset.o));
+  $('#eOwner').innerHTML = STATE.owners.map(o =>
+    `<option value="${o.owner}">${o.owner} — ${o.unlearning_group} (${o.sensitivity})</option>`).join('');
+}
+
+// ---------------------------------------------------------- search
+// Server-side and paginated: the repository grows by ingestion, so the page
+// never holds the full set.
+let PAGE = 1, PAGES = 1, LEADS = [], DXS = [];
+
+function qs() {
+  const p = new URLSearchParams({page: PAGE, page_size: 24});
+  const q = $('#q').value.trim(); if (q) p.set('query', q);
+  const s = $('#fSite').value; if (s) p.set('site', s);
+  const d = $('#fDx').value; if (d) p.set('diagnosis', d);
+  return p.toString();
+}
+
+async function runSearch(resetPage) {
+  if (resetPage) PAGE = 1;
+  $('#recs').innerHTML = '<span class="spin"></span>';
+  const d = await api('/recordings?' + qs());
+  PAGES = d.pages;
+  $('#pInfo').textContent = d.total
+    ? `${d.total.toLocaleString()} · page ${d.page}/${d.pages}` : 'no matches';
+  $('#recs').innerHTML = d.recordings.map(r =>
+    `<span class="rec" data-id="${r.entity_id}" title="${r.owner} · ${r.group} · ${(r.diagnoses||[]).join(', ')}"
+      >${r.display_id}</span>`).join('') ||
+    '<span class="dim">no recordings match</span>';
+  document.querySelectorAll('.rec').forEach(el =>
+    el.onclick = () => pickRecord(+el.dataset.id));
+  // Keep a recording in view: open the first result when nothing is selected
+  // or the current selection has dropped out of the filtered set.
+  const ids = d.recordings.map(r => r.entity_id);
+  if (ids.length && (SEL === null || !ids.includes(SEL))) pickRecord(ids[0]);
+}
+
+let TAT = null;
+$('#q').oninput = () => {
+  clearTimeout(TAT);
+  TAT = setTimeout(async () => {
+    runSearch(true);
+    const v = $('#q').value.trim();
+    if (v.length < 2) { $('#ta').innerHTML = ''; return; }
+    const d = await api('/patients/typeahead?q=' + encodeURIComponent(v));
+    $('#ta').innerHTML = d.matches.map(m =>
+      `<div data-eid="${m.latest_entity_id}"><b>${m.patient_id}</b>
+       <span class="dim">· ${m.recording_count} rec · ${m.last_diagnosis}</span></div>`
+      ).join('');
+    document.querySelectorAll('#ta div').forEach(el => el.onclick = () => {
+      $('#ta').innerHTML = ''; pickRecord(+el.dataset.eid); });
+  }, 220);
+};
+$('#fSite').onchange = () => runSearch(true);
+$('#fDx').onchange = () => runSearch(true);
+$('#pPrev').onclick = () => { if (PAGE > 1) { PAGE--; runSearch(false); } };
+$('#pNext').onclick = () => { if (PAGE < PAGES) { PAGE++; runSearch(false); } };
+
+// Same rule as twin.identity.site_code: "Site EU-1" -> "EU1".
+const siteCode = o => o.toUpperCase().replace('SITE', '').replace(/[^A-Z0-9]/g, '');
+
+async function pickOwner(o) {
+  OWNER = o; drawOwners();
+  $('#fSite').value = siteCode(o);
+  runSearch(true);
+}
+
+async function pickRecord(id) {
+  SEL = id;
+  document.querySelectorAll('.rec').forEach(el =>
+    el.classList.toggle('sel', +el.dataset.id === id));
+  $('#ecgid').textContent = '· ' + id;
+  $('#leads').innerHTML = '<div class="dim" style="padding:14px">loading…</div>';
+  $('#pred').innerHTML = '<span class="spin"></span>';
+  $('#attr').innerHTML = '<span class="dim">—</span>';
+
+  const [tw, ecg] = await Promise.all([
+    api('/twin/' + id), api('/twin/' + id + '/ecg')]);
+  const p = tw.provenance;
+  $('#prov').innerHTML =
+    `<b>${p.owner}</b> · ${p.department} · ${p.unlearning_group} ·
+     sensitivity <b>${p.sensitivity}</b> · ${p.contract}<br>
+     <span class="dim">labelled: ${tw.diagnoses.join(', ') || '—'} ·
+     ${ecg.seconds}s at ${ecg.sample_rate_hz} Hz, per-lead z-scored as the model consumes it</span>`;
+  drawECG(ecg, {});
+
+  try {
+    const pr = await api('/predict/' + id);
+    drawPred(pr);
+    // Colour the leads by influence without restarting the scroll.
+    INFL = Object.fromEntries(pr.attribution.map(a => [a.lead, a.influence]));
+    paint();
+    loadReview(id);
+  } catch (e) { $('#pred').innerHTML = `<span class="bad">${e.message}</span>`; }
+}
+
+// ---------------------------------------------------------- ECG viewer
+// The record is a full 5 s; the model reads 2.5 s at a time. The viewer
+// scrolls that 2.5 s viewport across the record so the trace moves the way a
+// bedside monitor does, rather than sitting as one frozen slice.
+let ECG = null, INFL = {}, OFF = 0, RAF = null;
+
+function viewport(sig, win, off) {
+  const n = sig.length, out = new Array(win);
+  for (let i = 0; i < win; i++) out[i] = sig[(off + i) % n];
+  return out;
+}
+
+function animate() {
+  if (!ECG) return;
+  if ($('#scroll').checked) {
+    OFF = (OFF + 2) % ECG.leads[0].signal.length;
+    paint();
+  }
+  RAF = requestAnimationFrame(animate);
+}
+
+function paint() {
+  const win = ECG.window_samples || 250;
+  drawLeads(ECG.leads.map(L => ({
+    name: L.name, signal: viewport(L.signal, win, OFF)})), INFL);
+}
+
+function drawECG(ecg, infl) {
+  ECG = ecg; INFL = infl || {}; OFF = 0;
+  paint();
+  if (!RAF) RAF = requestAnimationFrame(animate);
+}
+
+function drawLeads(leads, infl) {
+  const W = 260, H = 74, PAD = 5;
+  $('#leads').innerHTML = leads.map(L => {
+    const s = L.signal, n = s.length;
+    let lo = Math.min(...s), hi = Math.max(...s);
+    if (hi - lo < 1e-6) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+    const pts = s.map((v, i) =>
+      `${(i / (n - 1) * (W - 2 * PAD) + PAD).toFixed(1)},` +
+      `${(H - PAD - (v - lo) / (hi - lo) * (H - 2 * PAD)).toFixed(1)}`).join(' ');
+    const w = infl[L.name];
+    const col = w === undefined ? 'var(--trace)'
+              : (w >= 0 ? 'var(--blue)' : 'var(--accent)');
+    const tag = w === undefined ? ''
+      : `<span class="inf" style="color:${w>=0?'var(--blue)':'var(--accent)'}">
+           ${w>=0?'+':''}${w.toFixed(3)}</span>`;
+    return `<div class="lead">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <defs>
+          <pattern id="g${L.name}" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M10 0H0V10" fill="none" stroke="var(--grid)" stroke-width=".5"/>
+          </pattern>
+        </defs>
+        <rect width="${W}" height="${H}" fill="url(#g${L.name})"/>
+        <polyline points="${pts}" fill="none" stroke="${col}"
+          stroke-width="${w===undefined?1:1.4}" stroke-linejoin="round"/>
+      </svg>
+      <span class="lbl">${L.name}</span>${tag}</div>`;
+  }).join('');
+}
+
+// ------------------------------------------------------------ status badge
+// One reusable component, rendered from the `status` object the API returns.
+// Icons are filled and inherit the pill's text colour; the exclamation and
+// dot are cut out with evenodd so one path works on any background.
+const SEV_ICON = {
+  critical: '<path fill-rule="evenodd" d="M12 2 1 21h22L12 2Zm-1 7h2v5h-2V9Zm0 7h2v2h-2v-2Z"/>',
+  bad: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v6h-2V7Zm0 8h2v2h-2v-2Z"/>',
+  ok: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 4h2v2h-2V6Zm0 4h2v7h-2v-7Z"/>',
+  good: '<path d="M9.6 16.6 4.4 11.4 3 12.8l6.6 6.6L21 8l-1.4-1.4-10 10Z"/>',
+};
+
+// `st` is the API's status object, or null when nothing has been measured —
+// in which case the component renders nothing rather than a default severity.
+function statusBadge(st, opts) {
+  if (!st || !st.level || !SEV_ICON[st.level]) return '';
+  const o = opts || {};
+  // The server fits this line to its own budget; slicing again here is what
+  // clipped a compliance instruction mid-word.
+  const action = st.action || '';
+  return `<div class="sev ${o.left ? 'left' : ''}" title="${o.title || ''}">
+    <span class="sev-pill sev-${st.level}">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        ${SEV_ICON[st.level]}</svg>${st.level}</span>
+    ${action ? `<span class="sev-action">${action}</span>` : ''}</div>`;
+}
+
+// ---------------------------------------------------------- prediction
+function drawPred(pr) {
+  $('#pred').innerHTML =
+    `<table><tr><th>Diagnosis</th><th class=n>p</th><th class=n>true</th></tr>` +
+    pr.predictions.map(d =>
+      `<tr><td>${d.diagnosis}</td>
+       <td class="n ${d.probability>0.5?'good':''}">${d.probability.toFixed(3)}</td>
+       <td class="n">${d.actual?'✓':'·'}</td></tr>`).join('') +
+    `</table><div class="sevrow">
+       <div class="dim">explaining <b>${pr.explained}</b> ·
+         ${pr.attribution_ms} ms</div>
+       ${statusBadge(pr.status, {title: pr.status
+           ? `top ${pr.status.top_code} p=${pr.status.top_p}` +
+             (pr.status.high_risk ? ' · high-risk code' : '') +
+             (pr.status.unresolved_addenda
+               ? ` · ${pr.status.unresolved_addenda} addendum(s) queued` : '')
+           : ''})}
+     </div>`;
+
+  const mx = Math.max(...pr.attribution.map(a => Math.abs(a.influence))) || 1;
+  $('#attr').innerHTML = pr.attribution.map(a =>
+    `<div style="margin-bottom:5px"><div style="display:flex;
+      justify-content:space-between;font-size:12px">
+      <b>${a.lead}</b><span class="n">${a.influence>=0?'+':''}${a.influence.toFixed(3)}</span></div>
+      <div class="bar"><i class="${a.influence<0?'neg':''}"
+        style="width:${(Math.abs(a.influence)/mx*100).toFixed(0)}%"></i></div></div>`).join('');
+}
+
+// ---------------------------------------------------------- erasure
+function steps(i, fail) {
+  document.querySelectorAll('#steps li').forEach((li, k) => {
+    li.className = k < i ? 'done' : (k === i ? (fail ? 'fail' : 'now') : '');
+  });
+}
+
+async function erase(dry) {
+  const owner = $('#eOwner').value, method = $('#eMethod').value;
+  $('#bRun').disabled = $('#bDry').disabled = true;
+  $('#eSev').innerHTML = '';
+  $('#eOut').innerHTML = `<div class="note info"><span class="spin"></span>
+    ${dry ? 'resolving scope…' : 'removing, then attacking the result — this takes ~25 s'}</div>`;
+  steps(dry ? 1 : 2);
+  try {
+    const d = await api('/erasure-request', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({owner, method, dry_run: dry})});
+    render(d, dry);
+  } catch (e) {
+    steps(0, true);
+    $('#eSev').innerHTML = '';
+    $('#eOut').innerHTML = `<div class="note"><b>Failed.</b> ${e.message}</div>`;
+  }
+  $('#bRun').disabled = $('#bDry').disabled = false;
+  refresh();
+}
+
+function render(d, dry) {
+  const s = d.scope;
+  let h = `<table style="margin-top:10px">
+    <tr><th>Scope</th><th class=n>value</th></tr>
+    <tr><td>Unlearning group</td><td class=n>${s.unlearning_group} (${s.sensitivity})</td></tr>
+    <tr><td>Resolved in</td><td class=n>${s.resolve_ms} ms</td></tr>
+    <tr><td>Records to forget</td><td class=n>${s.assets.toLocaleString()}</td></tr>
+    <tr><td>Records retained</td><td class=n>${s.retained.toLocaleString()}</td></tr>
+    <tr><td>Separability</td><td class="n ${s.feasible?'good':'bad'}">
+      ${s.separability.toFixed(3)} → ${s.feasible?'feasible':'REFUSED'}</td></tr>
+    </table>`;
+
+  const sevTitle = d.status
+    ? `gain ${d.gain_before ?? '—'} → ${d.gain_after ?? '—'} nats` +
+      (d.status.gain_ratio !== null && d.status.gain_ratio !== undefined
+        ? ` · ${(d.status.gain_ratio * 100).toFixed(0)}% of influence remains`
+        : '')
+    : '';
+  $('#eSev').innerHTML = statusBadge(d.status, {left: true, title: sevTitle});
+
+  if (d.refused) {
+    steps(1, true);
+    h += `<div class="note"><b>Refused before any parameter was touched.</b>
+      ${d.refused}</div>`;
+    $('#eOut').innerHTML = h; return;
+  }
+  if (dry || !d.executed) {
+    steps(2);
+    if (d.status_pending)
+      $('#eSev').innerHTML = `<div class="sev left"><span class="sev-action"
+        >Status pending — ${d.status_pending}</span></div>`;
+    h += `<div class="note info">${d.note || 'dry run'}</div>`;
+    $('#eOut').innerHTML = h; return;
+  }
+
+  // Field names come from VerificationReport.row(): F, U, trust, and the two
+  // attack results, either of which is null when the attack could not run.
+  const v = d.verification;
+  const num = x => (x === null || x === undefined || Number.isNaN(+x))
+    ? '<span class="dim">—</span>' : (+x).toFixed(3);
+  h += `<table style="margin-top:10px">
+    <tr><th>Verification</th><th class=n>value</th></tr>
+    <tr><td>ForgetScore</td><td class=n>${num(v.F)}</td></tr>
+    <tr><td>UtilityScore</td><td class=n>${num(v.U)}</td></tr>
+    <tr><td>Trust</td><td class=n>${num(v.trust)}</td></tr>
+    <tr><td>Forget-set error</td><td class=n>${num(v.forget_error)}</td></tr>
+    <tr><td>Retain-set error</td><td class=n>${num(v.retain_error)}</td></tr>
+    <tr><td>Relearn recovered</td><td class=n>${num(v.relearn_recovered)}</td></tr>
+    <tr><td>Membership AUC</td><td class=n>${num(v.mia_auc)}</td></tr>
+    </table>`;
+
+  steps(5, !d.accepted);
+  h += `<div class="note ${d.accepted?'ok':''}">
+    <b>Gate: ${d.accepted ? 'ACCEPTED' : 'REJECTED'}.</b>
+    ${d.accepted ? '' : d.reasons.join('; ') + '. '}
+    ${d.note}.<br><span class="dim">removal ${d.seconds}s vs
+    ${d.retrain_seconds_avoided}s to retrain · oracle reference
+    <b>${d.oracle_source}</b></span></div>`;
+  if (!d.certifiable)
+    h += `<div class="note"><b>Not compliance evidence.</b> ForgetScore here
+      is computed against a <b>derived</b> oracle — no from-scratch retrain
+      exists for this owner — and a derived reference is wrong by enough to
+      move a verdict across the acceptance line. The gate reading above is
+      the honest reading of what was measured, but it cannot certify, and an
+      acceptance on this basis is <b>not deployed</b>. Retrain an oracle for
+      this owner to obtain a certifiable result.<br><br>
+      <span class="dim">oracle error <b>${d.oracle_error_source}</b> ·
+      relearn reference <b>${d.oracle_relearn_source}</b> · both attacks were
+      run live against this candidate.</span></div>`;
+  else if (d.oracle_relearn_source !== 'measured')
+    h += `<div class="note">The relearning verdict rests on a
+      <b>${d.oracle_relearn_source}</b> recovery reference; the oracle error
+      behind ForgetScore was measured.</div>`;
+  h += `<button class="ghost" style="margin-top:9px"
+    onclick="cert('${d.request_id}')">Certificate</button><div id="cert"></div>`;
+  $('#eOut').innerHTML = h;
+}
+
+async function cert(id) {
+  const d = await api('/erasure-report/' + id);
+  $('#cert').innerHTML = '<pre>' + d.record + '</pre>';
+}
+
+// ---------------------------------------------------------- owner influence
+$('#bInf').onclick = async () => {
+  $('#oinf').innerHTML = '<span class="spin"></span> measuring…';
+  try {
+    const d = await api('/attribution/owners');
+    const mx = Math.max(...d.owners.map(o => o.influence));
+    $('#oinf').innerHTML = d.owners.map(o =>
+      `<div style="margin-bottom:6px"><div style="display:flex;
+        justify-content:space-between;font-size:12px">
+        <b>${o.owner}</b><span class="n">${(o.influence*100).toFixed(1)}%</span></div>
+        <div class="bar"><i style="width:${(o.influence/mx*100).toFixed(0)}%"></i></div>
+        <div class="dim" style="font-size:11px">gain ${o.gain} nats</div></div>`).join('') +
+      `<div class="dim" style="font-size:11px;margin-top:6px">
+       learned information gain · ${d.seconds}s. Shares sit near 1/n because
+       owners are balanced by design, so influence cannot be confounded with
+       contribution size.</div>`;
+  } catch (e) { $('#oinf').innerHTML = `<span class="bad">${e.message}</span>`; }
+};
+
+// ---------------------------------------------------------- review
+let STAGED = null;   // {label} awaiting a second click before it commits
+
+async function loadReview(id) {
+  $('#review').innerHTML = '<span class="spin"></span> drafting review…';
+  try {
+    const d = await api('/assistant/' + id);
+    $('#revid').textContent = '· ' + d.recording.display_id;
+    drawReview(d);
+  } catch (e) { $('#review').innerHTML = `<span class="bad">${e.message}</span>`; }
+}
+
+function drawReview(d) {
+  LEADS = (d.attribution || []).map(a => a.lead);
+  $('#review').innerHTML = d.rows.map(r => {
+    const cls = r.review === 'confirm' ? 'confirmed'
+              : r.review === 'reject' ? 'rejected' : '';
+    const done = r.review
+      ? `<span class="${r.review==='confirm'?'good':'bad'}">
+           ${r.review === 'confirm' ? 'confirmed' : 'rejected'}
+         </span> <span class="dim">by ${r.reviewed_by}</span>`
+      : `<button class="ghost" data-ok="${r.label}">Confirm</button>
+         <button class="ghost" data-no="${r.label}">Reject</button>`;
+    return `<div class="rev ${cls}" id="rev-${r.label}">
+      <span class="p ${r.above_threshold?'good':'dim'}">${r.probability.toFixed(3)}</span>
+      <div class="snt">${r.sentence}</div>
+      <div class="acts"><b style="font-size:11.5px">${r.label}</b>
+        <span class="dim" style="font-size:11px">${r.snomed}</span>
+        <span style="flex:1"></span>${done}</div>
+      <div class="stagebox"></div></div>`;
+  }).join('') || '<span class="dim">no candidates above threshold</span>';
+
+  document.querySelectorAll('[data-ok]').forEach(b =>
+    b.onclick = () => confirmDx(b.dataset.ok));
+  document.querySelectorAll('[data-no]').forEach(b =>
+    b.onclick = () => stageReject(b.dataset.no));
+
+  drawLeadPicker();
+  if (d.addenda?.length)
+    $('#aOut').innerHTML = `${d.addenda.length} addendum(s) on this recording`;
+  else $('#aOut').textContent = '';
+}
+
+async function confirmDx(label) {
+  await api('/review/confirm', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({recording_id: String(SEL),
+      diagnosis_label: label, clinician_id: $('#clin').value})});
+  loadReview(SEL); refresh();
+}
+
+// Two-step. First click stages and asks for a reason; only the commit button
+// performs the removal. A medical model is not mutated by a single click.
+function stageReject(label) {
+  STAGED = label;
+  const box = document.querySelector(`#rev-${label} .stagebox`);
+  box.innerHTML = `<div class="stage">
+    <b>Reject ${label}?</b> This is logged against your clinician id and is
+    not reversible.<br>
+    <input id="rsn" placeholder="clinical reason (required)"
+      style="width:100%;margin:6px 0;padding:5px 7px;border:1px solid var(--rule);
+             border-radius:4px;font:inherit">
+    <button data-commit="${label}">Confirm reject</button>
+    <button class="ghost" data-cancel="1">Cancel</button>
+    <div id="rout" style="margin-top:7px"></div></div>`;
+  box.querySelector('[data-cancel]').onclick = () => { box.innerHTML = ''; STAGED = null; };
+  box.querySelector('[data-commit]').onclick = () => commitReject(label);
+}
+
+async function commitReject(label) {
+  const reason = document.querySelector('#rsn').value.trim();
+  const out = document.querySelector('#rout');
+  if (!reason) { out.innerHTML = '<span class="bad">a reason is required</span>'; return; }
+  out.innerHTML = '<span class="spin"></span> removing…';
+  try {
+    const d = await api('/unlearn', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({recording_id: String(SEL), diagnosis_label: label,
+        reason, clinician_id: $('#clin').value, commit: true})});
+
+    if (!d.unlearned) {
+      out.innerHTML = `<div class="note" style="margin:0"><b>Logged as a false
+        positive — nothing unlearned.</b> ${d.why_no_unlearn}</div>`;
+    } else {
+      const e = d.effect;
+      out.innerHTML = `<div class="note" style="margin:0">
+        <b>Removed for this recording and label only.</b>
+        p(${label}) ${e.probability_before.toFixed(3)} →
+        <b>${e.probability_after.toFixed(3)}</b>,
+        retain ${e.retain_before.toFixed(3)} → ${e.retain_after.toFixed(3)}
+        ${e.rolled_back ? '(rolled back at the utility floor)' : ''}.<br>
+        <b>Not deployed.</b> ${d.why_not_certifiable}</div>`;
+    }
+    STAGED = null;
+    setTimeout(() => { loadReview(SEL); refresh(); }, 2500);
+  } catch (e) { out.innerHTML = `<span class="bad">${e.message}</span>`; }
+}
+
+// ---------------------------------------------------------- addendum
+function drawLeadPicker() {
+  const leads = LEADS.length ? LEADS
+    : ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
+  $('#aLeads').innerHTML = leads.map(l =>
+    `<span data-lead="${l}">${l}</span>`).join('');
+  document.querySelectorAll('#aLeads span').forEach(el =>
+    el.onclick = () => el.classList.toggle('on'));
+}
+
+$('#bAdd').onclick = async () => {
+  const leads = [...document.querySelectorAll('#aLeads span.on')]
+    .map(e => e.dataset.lead);
+  const body = {recording_id: String(SEL), clinician_id: $('#clin').value,
+    added_label: $('#aDx').value || null,
+    free_text: $('#aFree').value.trim() || null,
+    supporting_leads: leads};
+  $('#aOut').innerHTML = '<span class="spin"></span>';
+  try {
+    const d = await api('/addendum', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    $('#aOut').innerHTML = `<span class="good">queued #${d.addendum_id}</span>
+      — retraining queue, nothing unlearned`;
+    $('#aFree').value = ''; $('#aDx').value = '';
+    document.querySelectorAll('#aLeads span.on').forEach(e => e.classList.remove('on'));
+    refresh();
+  } catch (e) { $('#aOut').innerHTML = `<span class="bad">${e.message}</span>`; }
+};
+
+// ---------------------------------------------------------- live twin
+let PLAY = null;
+
+function drawTwin(d) {
+  $('#clock').textContent = 'clock ' + d.clock;
+  $('#sites').innerHTML =
+    `<table><tr><th>Site</th><th>stamped as</th><th class=n>ingested</th>
+     <th class=n>queued</th><th class=n>mean p</th><th>last</th></tr>` +
+    d.sites.map(s => `<tr class="${s.erased?'':''}">
+      <td>${s.erased?'<s>'+s.owner+'</s>':s.owner}</td>
+      <td class="dim">${s.group} · ${s.sensitivity}</td>
+      <td class=n>${s.ingested}</td><td class=n>${s.queued.toLocaleString()}</td>
+      <td class=n>${s.mean_confidence ?? '—'}</td>
+      <td class="dim">${s.erased?'erased — no longer contributing':(s.last||'—')}</td>
+      </tr>`).join('') + `</table>`;
+
+  const rows = d.arrivals || [];
+  $('#feed').innerHTML = rows.length ? rows.map(a =>
+    `<tr><td class="dim">${a.t}</td><td>${a.entity_id}</td>
+     <td>${a.owner}</td><td class="dim">${a.group} · ${a.sensitivity}</td>
+     <td>${a.diagnosis} ${a.correct?'<span class="good">✓</span>':'<span class="dim">·</span>'}</td>
+     <td class=n>${a.confidence}</td></tr>`).join('')
+    : `<tr><td colspan="6" class="dim">queues exhausted</td></tr>`;
+}
+
+async function tick() {
+  try {
+    await api('/sim/step', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify({n:4})});
+    drawTwin(await api('/twin/all'));
+  } catch (e) { stopFeed(); }
+}
+
+function stopFeed() {
+  if (PLAY) { clearInterval(PLAY); PLAY = null; }
+  $('#bPlay').textContent = 'Start feed';
+}
+
+$('#bPlay').onclick = () => {
+  if (PLAY) return stopFeed();
+  $('#bPlay').textContent = 'Pause feed';
+  tick();
+  PLAY = setInterval(tick, 1200);
+};
+$('#bTick').onclick = tick;
+$('#bSimReset').onclick = async () => {
+  stopFeed();
+  await api('/sim/reset', {method:'POST'});
+  drawTwin(await api('/twin/all'));
+};
+
+$('#bRun').onclick = () => erase(false);
+$('#bDry').onclick = () => erase(true);
+
+refresh().then(async () => {
+  $('#fSite').innerHTML = '<option value="">any site</option>' +
+    STATE.owners.map(o =>
+      `<option value="${siteCode(o.owner)}">${o.owner}</option>`).join('');
+  const dxOpts = DX_CODES.map(c => `<option value="${c}">${c}</option>`).join('');
+  $('#fDx').innerHTML = '<option value="">any diagnosis</option>' + dxOpts;
+  $('#aDx').innerHTML = '<option value="">— none —</option>' + dxOpts;
+  drawLeadPicker();
+  if (STATE.owners.length) pickOwner(STATE.owners[0].owner);
+  drawTwin(await api('/twin/all'));
+});
+</script>
