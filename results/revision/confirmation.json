@@ -1,0 +1,482 @@
+{
+ "equal": {
+  "seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "candidates": 60,
+  "excess": {
+   "mean": 0.2723736425512302,
+   "sd": 0.017390612009507804,
+   "lo": 0.2507803457122943,
+   "hi": 0.2939669393901661,
+   "min": 0.25855950668118094,
+   "max": 0.3010766294589447,
+   "n": 5
+  },
+  "positive": 60.0,
+  "auroc": {
+   "all": {
+    "mean": 0.8789485646790597,
+    "sd": 0.005662394600893082,
+    "lo": 0.8719177731595074,
+    "hi": 0.885979356198612,
+    "min": 0.8714839463347672,
+    "max": 0.8848893553988448,
+    "n": 5
+   },
+   "Site EU-1": {
+    "mean": 0.8625170031177658,
+    "sd": 0.011372735669403727,
+    "lo": 0.8483958866759794,
+    "hi": 0.8766381195595522,
+    "min": 0.8463810893761347,
+    "max": 0.8753791803602478,
+    "n": 5
+   },
+   "Site US-1": {
+    "mean": 0.8394692438549504,
+    "sd": 0.0067416442604587975,
+    "lo": 0.8310983868880416,
+    "hi": 0.8478401008218591,
+    "min": 0.8309126012588347,
+    "max": 0.8488593511942678,
+    "n": 5
+   },
+   "Site CN-1": {
+    "mean": 0.8981604145670525,
+    "sd": 0.010229691485194838,
+    "lo": 0.8854585749371545,
+    "hi": 0.9108622541969505,
+    "min": 0.8820328167098316,
+    "max": 0.9104334766898279,
+    "n": 5
+   },
+   "Site CN-2": {
+    "mean": 0.8912742933425666,
+    "sd": 0.011543303363319839,
+    "lo": 0.8769413891359878,
+    "hi": 0.9056071975491453,
+    "min": 0.8740725498348212,
+    "max": 0.9063391396028628,
+    "n": 5
+   }
+  },
+  "auc_cal": {
+   "deployed": {
+    "mean": 0.6006837939429471,
+    "sd": 0.029678875259994714,
+    "lo": 0.5638326030254313,
+    "hi": 0.637534984860463,
+    "min": 0.5707760240312313,
+    "max": 0.6487795956852602,
+    "n": 5
+   },
+   "candidate": {
+    "mean": 0.6051195316008482,
+    "sd": 0.03659450256980494,
+    "lo": 0.5596814552277461,
+    "hi": 0.6505576079739502,
+    "min": 0.5742734890025641,
+    "max": 0.6615529594327954,
+    "n": 5
+   }
+  },
+  "attack_sd": 0.05831705338521646,
+  "rule": {
+   "SD1": {
+    "blocks": {
+     "release": 192,
+     "refuse": 48,
+     "undetermined": 0
+    },
+    "old": {
+     "pairs": 11400,
+     "flips": 0,
+     "bad": 0,
+     "released": 960,
+     "refneg": 240,
+     "refpos": 960,
+     "missed": 0,
+     "n": 1200,
+     "flip_rate": 0.0,
+     "false_release": 0.0,
+     "candidates_that_flip": 0
+    },
+    "new": {
+     "pairs": 360,
+     "flips": 0,
+     "bad": 0,
+     "released": 192,
+     "refneg": 48,
+     "refpos": 192,
+     "missed": 0,
+     "n": 240,
+     "flip_rate": 0.0,
+     "false_release": 0.0,
+     "candidates_that_flip": 0
+    }
+   },
+   "SD2": {
+    "blocks": {
+     "release": 172,
+     "refuse": 48,
+     "undetermined": 20
+    },
+    "old": {
+     "pairs": 11400,
+     "flips": 551,
+     "bad": 3,
+     "released": 919,
+     "refneg": 243,
+     "refpos": 957,
+     "missed": 41,
+     "n": 1200,
+     "flip_rate": 0.04833333333333333,
+     "false_release": 0.0025,
+     "candidates_that_flip": 11
+    },
+    "new": {
+     "pairs": 360,
+     "flips": 18,
+     "bad": 0,
+     "released": 172,
+     "refneg": 49,
+     "refpos": 191,
+     "missed": 19,
+     "n": 240,
+     "flip_rate": 0.05,
+     "false_release": 0.0,
+     "candidates_that_flip": 6
+    }
+   },
+   "SD3": {
+    "blocks": {
+     "release": 18,
+     "refuse": 216,
+     "undetermined": 6
+    },
+    "old": {
+     "pairs": 11400,
+     "flips": 191,
+     "bad": 2,
+     "released": 113,
+     "refneg": 1080,
+     "refpos": 120,
+     "missed": 9,
+     "n": 1200,
+     "flip_rate": 0.016754385964912282,
+     "false_release": 0.0016666666666666668,
+     "candidates_that_flip": 5
+    },
+    "new": {
+     "pairs": 360,
+     "flips": 12,
+     "bad": 0,
+     "released": 18,
+     "refneg": 216,
+     "refpos": 24,
+     "missed": 6,
+     "n": 240,
+     "flip_rate": 0.03333333333333333,
+     "false_release": 0.0,
+     "candidates_that_flip": 3
+    }
+   }
+  }
+ },
+ "unequal": {
+  "seeds": [
+   5,
+   6,
+   7
+  ],
+  "candidates": 36,
+  "excess": {
+   "mean": 0.24302201229716278,
+   "sd": 0.06543782992642888,
+   "lo": 0.0804654312038309,
+   "hi": 0.4055785933904946,
+   "min": 0.198345211849862,
+   "max": 0.3181344327563825,
+   "n": 3
+  },
+  "positive": 35.0,
+  "auroc": {
+   "all": {
+    "mean": 0.8712085016359318,
+    "sd": 0.007820132672191322,
+    "lo": 0.8517822151542912,
+    "hi": 0.8906347881175724,
+    "min": 0.8642248066239797,
+    "max": 0.8796577151759728,
+    "n": 3
+   },
+   "Site EU-1": {
+    "mean": 0.8605482425684797,
+    "sd": 0.022161332355049673,
+    "lo": 0.8054964411233503,
+    "hi": 0.9156000440136092,
+    "min": 0.841491318648144,
+    "max": 0.8848669002600054,
+    "n": 3
+   },
+   "Site US-1": {
+    "mean": 0.8317694659689733,
+    "sd": 0.006359493815165034,
+    "lo": 0.8159716075552746,
+    "hi": 0.8475673243826719,
+    "min": 0.8253329374932507,
+    "max": 0.8380490187379978,
+    "n": 3
+   },
+   "Site CN-1": {
+    "mean": 0.8878151354160927,
+    "sd": 0.009843076470701147,
+    "lo": 0.8633635779558846,
+    "hi": 0.9122666928763008,
+    "min": 0.8782355798614367,
+    "max": 0.897902104990922,
+    "n": 3
+   },
+   "Site CN-2": {
+    "mean": 0.8775049763532397,
+    "sd": 0.01807555833742238,
+    "lo": 0.8326028002268621,
+    "hi": 0.9224071524796172,
+    "min": 0.865407492570685,
+    "max": 0.8982834152477713,
+    "n": 3
+   }
+  },
+  "auc_cal": {
+   "deployed": {
+    "mean": 0.5771861104236339,
+    "sd": 0.02976461394287624,
+    "lo": 0.5032467104533616,
+    "hi": 0.6511255103939062,
+    "min": 0.5479548172650912,
+    "max": 0.6074568158778493,
+    "n": 3
+   },
+   "candidate": {
+    "mean": 0.573282206456218,
+    "sd": 0.03873542374129712,
+    "lo": 0.4770580795610252,
+    "hi": 0.6695063333514107,
+    "min": 0.5493115754141871,
+    "max": 0.6179705751680742,
+    "n": 3
+   }
+  },
+  "attack_sd": 0.06401382304759531,
+  "rule": {
+   "SD1": {
+    "blocks": {
+     "release": 104,
+     "refuse": 40,
+     "undetermined": 0
+    },
+    "old": {
+     "pairs": 6840,
+     "flips": 57,
+     "bad": 0,
+     "released": 517,
+     "refneg": 200,
+     "refpos": 520,
+     "missed": 3,
+     "n": 720,
+     "flip_rate": 0.008333333333333333,
+     "false_release": 0.0,
+     "candidates_that_flip": 3
+    },
+    "new": {
+     "pairs": 216,
+     "flips": 0,
+     "bad": 0,
+     "released": 104,
+     "refneg": 40,
+     "refpos": 104,
+     "missed": 0,
+     "n": 144,
+     "flip_rate": 0.0,
+     "false_release": 0.0,
+     "candidates_that_flip": 0
+    }
+   },
+   "SD2": {
+    "blocks": {
+     "release": 71,
+     "refuse": 52,
+     "undetermined": 21
+    },
+    "old": {
+     "pairs": 6840,
+     "flips": 575,
+     "bad": 33,
+     "released": 415,
+     "refneg": 293,
+     "refpos": 427,
+     "missed": 45,
+     "n": 720,
+     "flip_rate": 0.08406432748538012,
+     "false_release": 0.04583333333333333,
+     "candidates_that_flip": 7
+    },
+    "new": {
+     "pairs": 216,
+     "flips": 15,
+     "bad": 0,
+     "released": 71,
+     "refneg": 59,
+     "refpos": 85,
+     "missed": 14,
+     "n": 144,
+     "flip_rate": 0.06944444444444445,
+     "false_release": 0.0,
+     "candidates_that_flip": 4
+    }
+   },
+   "SD3": {
+    "blocks": {
+     "release": 9,
+     "refuse": 111,
+     "undetermined": 24
+    },
+    "old": {
+     "pairs": 6840,
+     "flips": 658,
+     "bad": 33,
+     "released": 96,
+     "refneg": 618,
+     "refpos": 102,
+     "missed": 39,
+     "n": 720,
+     "flip_rate": 0.09619883040935673,
+     "false_release": 0.04583333333333333,
+     "candidates_that_flip": 8
+    },
+    "new": {
+     "pairs": 216,
+     "flips": 11,
+     "bad": 0,
+     "released": 9,
+     "refneg": 124,
+     "refpos": 20,
+     "missed": 11,
+     "n": 144,
+     "flip_rate": 0.05092592592592592,
+     "false_release": 0.0,
+     "candidates_that_flip": 3
+    }
+   }
+  }
+ },
+ "both": {
+  "candidates": 96,
+  "rule": {
+   "SD1": {
+    "blocks": {
+     "release": 296,
+     "refuse": 88,
+     "undetermined": 0
+    },
+    "old": {
+     "pairs": 18240,
+     "flips": 57,
+     "bad": 0,
+     "released": 1477,
+     "refneg": 440,
+     "refpos": 1480,
+     "missed": 3,
+     "n": 1920,
+     "flip_rate": 0.003125,
+     "false_release": 0.0,
+     "candidates_that_flip": 3
+    },
+    "new": {
+     "pairs": 576,
+     "flips": 0,
+     "bad": 0,
+     "released": 296,
+     "refneg": 88,
+     "refpos": 296,
+     "missed": 0,
+     "n": 384,
+     "flip_rate": 0.0,
+     "false_release": 0.0,
+     "candidates_that_flip": 0
+    }
+   },
+   "SD2": {
+    "blocks": {
+     "release": 243,
+     "refuse": 100,
+     "undetermined": 41
+    },
+    "old": {
+     "pairs": 18240,
+     "flips": 1126,
+     "bad": 36,
+     "released": 1334,
+     "refneg": 536,
+     "refpos": 1384,
+     "missed": 86,
+     "n": 1920,
+     "flip_rate": 0.061732456140350875,
+     "false_release": 0.01875,
+     "candidates_that_flip": 18
+    },
+    "new": {
+     "pairs": 576,
+     "flips": 33,
+     "bad": 0,
+     "released": 243,
+     "refneg": 108,
+     "refpos": 276,
+     "missed": 33,
+     "n": 384,
+     "flip_rate": 0.057291666666666664,
+     "false_release": 0.0,
+     "candidates_that_flip": 10
+    }
+   },
+   "SD3": {
+    "blocks": {
+     "release": 27,
+     "refuse": 327,
+     "undetermined": 30
+    },
+    "old": {
+     "pairs": 18240,
+     "flips": 849,
+     "bad": 35,
+     "released": 209,
+     "refneg": 1698,
+     "refpos": 222,
+     "missed": 48,
+     "n": 1920,
+     "flip_rate": 0.046546052631578946,
+     "false_release": 0.018229166666666668,
+     "candidates_that_flip": 13
+    },
+    "new": {
+     "pairs": 576,
+     "flips": 23,
+     "bad": 0,
+     "released": 27,
+     "refneg": 340,
+     "refpos": 44,
+     "missed": 17,
+     "n": 384,
+     "flip_rate": 0.03993055555555555,
+     "false_release": 0.0,
+     "candidates_that_flip": 6
+    }
+   }
+  }
+ }
+}

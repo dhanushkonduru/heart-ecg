@@ -34,6 +34,7 @@ python -m experiments.revision_probe 42       # feasibility probes
 python -m experiments.revision_timing 3       # cost of the whole workflow, run alone
 python -m experiments.revision_summary        # results/revision/summary.json
 python -m experiments.confirmation equal 5    # release rule fixed in config/release_rule.yaml
+python -m experiments.confirmation_summary    # results/revision/confirmation.json
 ```
 
 Research prototype on public data with simulated withdrawal requests. It does
