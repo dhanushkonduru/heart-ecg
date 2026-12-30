@@ -3,8 +3,8 @@
 **Verification-gated selective unlearning for diagnostic ECG models.**
 
 A 12-lead ECG diagnosis model that can be told *"forget everything you learned
-from Site US-1"* — and that **refuses to deploy the result** unless it can
-prove the knowledge is actually gone.
+from Site US-1"* — and that **refuses to deploy the result** unless it
+survives an attempt to bring the knowledge back.
 
 Deleting a hospital's records from a database does not delete what a model
 learned from them. This system stamps ownership onto every recording as it
@@ -21,6 +21,23 @@ python -m experiments.figures         # FIG 3-7
 python -m experiments.dashboard       # results/dashboard.html
 python -m service.run                 # live console on :8000
 ```
+
+## Repeated study
+
+The run above is one seed. The repeated study uses new seeds, held-out test
+recordings, every site withdrawn in turn, a second architecture and unequal
+sites. Versions are in `results/revision/environment.txt`.
+
+```bash
+python -m experiments.revision main 42        # jobs: main, inception, unequal, extra
+python -m experiments.revision_probe 42       # feasibility probes
+python -m experiments.revision_timing 3       # cost of the whole workflow, run alone
+python -m experiments.revision_summary        # results/revision/summary.json
+python -m experiments.confirmation equal 5    # release rule fixed in config/release_rule.yaml
+```
+
+Research prototype on public data with simulated withdrawal requests. It does
+not show that erasure is complete and it is not for clinical use.
 
 ---
 

@@ -1,0 +1,74 @@
+{
+ "Site EU-1|site": {
+  "linear": 0.5093749999999997,
+  "linear_unweighted": 0.3857638888888888,
+  "boosted_trees": 0.5631250000000001,
+  "mlp": 0.5498611111111111
+ },
+ "Site EU-1|random_half": {
+  "linear": 0.0029533409030431113,
+  "linear_unweighted": 0.0041623921258133745,
+  "boosted_trees": 0.0,
+  "mlp": 0.0
+ },
+ "Site EU-1|acquisition_half": {
+  "linear": 0.09458333333333346,
+  "linear_unweighted": 0.09458333333333346,
+  "boosted_trees": 0.09583333333333321,
+  "mlp": 0.1004166666666666
+ },
+ "Site US-1|site": {
+  "linear": 0.43548611111111124,
+  "linear_unweighted": 0.2983333333333331,
+  "boosted_trees": 0.4413194444444446,
+  "mlp": 0.4267361111111114
+ },
+ "Site US-1|random_half": {
+  "linear": 0.04429103483669472,
+  "linear_unweighted": 0.040103333536067876,
+  "boosted_trees": 0.016718623577795633,
+  "mlp": 0.02003739005075822
+ },
+ "Site US-1|acquisition_half": {
+  "linear": 0.14874999999999994,
+  "linear_unweighted": 0.14874999999999994,
+  "boosted_trees": 0.135,
+  "mlp": 0.10875000000000012
+ },
+ "Site CN-1|site": {
+  "linear": 0.3365972222222222,
+  "linear_unweighted": 0.10687500000000005,
+  "boosted_trees": 0.2740972222222222,
+  "mlp": 0.20833333333333326
+ },
+ "Site CN-1|random_half": {
+  "linear": 0.002620738622402863,
+  "linear_unweighted": 0.0,
+  "boosted_trees": 0.0,
+  "mlp": 0.005387032741017261
+ },
+ "Site CN-1|acquisition_half": {
+  "linear": 0.03249999999999997,
+  "linear_unweighted": 0.03249999999999997,
+  "boosted_trees": 0.09458333333333346,
+  "mlp": 0.056666666666666865
+ },
+ "Site CN-2|site": {
+  "linear": 0.26173611111111117,
+  "linear_unweighted": 0.0911805555555556,
+  "boosted_trees": 0.22798611111111122,
+  "mlp": 0.1900694444444444
+ },
+ "Site CN-2|random_half": {
+  "linear": 0.0,
+  "linear_unweighted": 0.0009758335469540746,
+  "boosted_trees": 0.007235337766410055,
+  "mlp": 0.0
+ },
+ "Site CN-2|acquisition_half": {
+  "linear": 0.46291666666666664,
+  "linear_unweighted": 0.46291666666666664,
+  "boosted_trees": 0.5283333333333335,
+  "mlp": 0.4570833333333333
+ }
+}

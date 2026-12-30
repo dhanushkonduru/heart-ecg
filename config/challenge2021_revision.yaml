@@ -1,0 +1,106 @@
+# PhysioNet/CinC Challenge 2021 12-lead ECG - primary configuration.
+#
+# Ownership is grounded in the recording site, not assigned arbitrarily. Each
+# owner contributes records from a different source database, and the sources
+# differ in country, equipment, sampling rate and case mix. The diagnosis
+# distributions are not close to each other:
+#
+#              PTB-XL   Georgia   Chapman   Ningbo
+#   AF           1514       570      1780        0     absent from one site
+#   SB            637      1677      3889    12670     20x spread
+#   LAD          5146       940       382     1163
+#   PVC             0         0         0     1091     unique to one site
+#   NSR         18092      1752      1826     6299
+#
+# (Counts from data/dx_mapping_scored.csv, over each source's full release.)
+#
+# This is the precondition for selective removal to be possible at all. The
+# arbitrary within-site partition in config/challenge2021_entangled.yaml
+# splits one site's records between two owners and is retained as the failure
+# case: there the model has learned one pattern supported by both, and no
+# parameter update can separate them.
+
+domain: ecg_challenge2021_revision
+description: 12-lead diagnostic ECG, multi-site population with ownership
+  grounded in the recording site
+
+source:
+  path: data/challenge2021
+  dx_mapping: data/dx_mapping_scored.csv
+  # Records per site, so every owner contributes the same volume.
+  records_per_site: 0
+  sites:
+    - {name: ptb-xl,           id_offset: 1000000}
+    - {name: georgia,          id_offset: 2000000}
+    - {name: chapman_shaoxing, id_offset: 3000000}
+    - {name: ningbo,           id_offset: 4000000}
+
+signal:
+  # Sources arrive at 500 Hz and 1000 Hz. 100 Hz is the rate the PTB-XL
+  # benchmarks use for diagnostic superclass tasks and preserves the
+  # morphology the scored labels depend on.
+  resample_hz: 100
+  # Georgia records run 5-10 s, the others 10 s. A common 5 s prefix is the
+  # longest span every site can supply, so record length never becomes a
+  # covert owner label.
+  seconds: 5.0
+
+task:
+  type: multilabel
+  target: scored_diagnoses          # the 26 Challenge-scored classes
+  window: 250                       # 2.5 s
+  stride: 83                        # -> 4 windows per record
+
+model:
+  head: bernoulli
+  channels: [64, 128, 192, 256]
+  kernel: 7
+  dropout: 0.2
+  lr: 0.001
+  epochs: 40
+  early_stop_patience: 10
+  min_epochs: 20
+  batch_size: 256
+  beta_nll: 0.5                     # accepted and ignored by a Bernoulli head
+
+# Sites are labelled by region rather than by institution: the source
+# databases are real, the withdrawal requests modelled here are not, and
+# attributing one to a named hospital would misrepresent it.
+ownership:
+  - {site: ptb-xl,           owner: Site EU-1, department: Cardiology,
+     sensitivity: SD1, contract: "research use, renewing",
+     unlearning_group: UG-11}
+  - {site: georgia,          owner: Site US-1, department: Cardiology,
+     sensitivity: SD3, contract: "consent withdrawn, terminating",
+     unlearning_group: UG-24}
+  - {site: chapman_shaoxing, owner: Site CN-1, department: Emergency,
+     sensitivity: SD2, contract: "research use, renewing",
+     unlearning_group: UG-31}
+  - {site: ningbo,           owner: Site CN-2, department: Emergency,
+     sensitivity: SD1, contract: "n/a",
+     unlearning_group: UG-40}
+
+sensitivity_strength: {SD1: 0.5, SD2: 1.0, SD3: 2.0}
+
+# The governance tier of the request selects the acceptance thresholds, so a
+# routine withdrawal and a high-sensitivity one are not held to the same
+# evidential standard. Under GDPR the health records here are special-category
+# data, and SD3 is the tier that demands erasure surviving an adversarial
+# recovery attempt rather than mere suppression.
+gate:
+  max_retries: 3
+  tiers:
+    SD1: {min_forget_score: 0.45, min_utility_score: 0.85, min_trust: 0.55,
+          max_relearn_excess: 0.70, max_mia_auc: 0.65}
+    SD2: {min_forget_score: 0.55, min_utility_score: 0.85, min_trust: 0.65,
+          max_relearn_excess: 0.45, max_mia_auc: 0.60}
+    SD3: {min_forget_score: 0.60, min_utility_score: 0.85, min_trust: 0.70,
+          max_relearn_excess: 0.15, max_mia_auc: 0.55}
+
+verification:
+  relearn_steps: 60
+  relearn_lr: 0.0005
+  relearn_sample_units: 200         # records, not engines - so a larger sample
+  mia_holdout_units: 300
+
+seed: 42

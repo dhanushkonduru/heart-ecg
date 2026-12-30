@@ -1,0 +1,16 @@
+# Repeated-attack release rule. Written on 2026-12-30, BEFORE any of the
+# confirmation runs (experiments/confirmation.py, seeds 5 to 9), and motivated
+# by the instability seen in seeds 42 and 1 to 4. Do not edit after the runs.
+attacks_per_decision: 5        # paired: same recordings for candidate and oracle
+confidence: 0.95               # one-sided t bound on the mean recovery excess
+release: upper bound <= tier limit, and the other four checks pass
+refuse: lower bound > tier limit, or any other check fails
+undetermined: anything else    # never released; goes to review and retraining
+tier_limits_unchanged: true    # config severity limits are those of the paper
+evaluation:
+  attacks_total: 20            # four independent blocks of 5 per candidate
+  reference_verdict: mean excess over the 15 attacks outside the block
+  flip_rate: share of block pairs that disagree on release
+  false_release: share of blocks that release when the reference would not
+  compared_with: the original rule, which uses one attack
+success_criterion: flip rate and false-release rate both below 0.05 in every tier

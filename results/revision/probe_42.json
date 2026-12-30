@@ -1,0 +1,74 @@
+{
+ "Site EU-1|site": {
+  "linear": 0.4997222222222222,
+  "linear_unweighted": 0.37930555555555556,
+  "boosted_trees": 0.5538194444444446,
+  "mlp": 0.543263888888889
+ },
+ "Site EU-1|random_half": {
+  "linear": 0.03400512276691203,
+  "linear_unweighted": 0.033742503028523885,
+  "boosted_trees": 0.024658798134992166,
+  "mlp": 0.035306243352020594
+ },
+ "Site EU-1|acquisition_half": {
+  "linear": 0.09708333333333341,
+  "linear_unweighted": 0.09708333333333341,
+  "boosted_trees": 0.08958333333333335,
+  "mlp": 0.07583333333333342
+ },
+ "Site US-1|site": {
+  "linear": 0.4199305555555555,
+  "linear_unweighted": 0.27923611111111124,
+  "boosted_trees": 0.45562500000000017,
+  "mlp": 0.40722222222222215
+ },
+ "Site US-1|random_half": {
+  "linear": 0.0,
+  "linear_unweighted": 0.0,
+  "boosted_trees": 0.0,
+  "mlp": 0.0
+ },
+ "Site US-1|acquisition_half": {
+  "linear": 0.15625,
+  "linear_unweighted": 0.15625,
+  "boosted_trees": 0.15249999999999986,
+  "mlp": 0.16958333333333342
+ },
+ "Site CN-1|site": {
+  "linear": 0.3144444444444445,
+  "linear_unweighted": 0.10951388888888913,
+  "boosted_trees": 0.2779166666666668,
+  "mlp": 0.21256944444444437
+ },
+ "Site CN-1|random_half": {
+  "linear": 0.040721270414302735,
+  "linear_unweighted": 0.038139615267570814,
+  "boosted_trees": 0.030860101020492303,
+  "mlp": 0.04355447759959752
+ },
+ "Site CN-1|acquisition_half": {
+  "linear": 0.039583333333333304,
+  "linear_unweighted": 0.039583333333333304,
+  "boosted_trees": 0.0529166666666665,
+  "mlp": 0.0558333333333334
+ },
+ "Site CN-2|site": {
+  "linear": 0.26645833333333324,
+  "linear_unweighted": 0.08722222222222209,
+  "boosted_trees": 0.23069444444444454,
+  "mlp": 0.20312499999999978
+ },
+ "Site CN-2|random_half": {
+  "linear": 0.030075516553230708,
+  "linear_unweighted": 0.026875629919321353,
+  "boosted_trees": 0.0,
+  "mlp": 0.023045391351039113
+ },
+ "Site CN-2|acquisition_half": {
+  "linear": 0.4375,
+  "linear_unweighted": 0.4375,
+  "boosted_trees": 0.5204166666666665,
+  "mlp": 0.4395833333333332
+ }
+}
